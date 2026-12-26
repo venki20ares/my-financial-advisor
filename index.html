@@ -490,7 +490,7 @@
           <div>
             <h3 class="font-semibold text-sm leading-tight flex items-center gap-1.5">
               <span>WealthPilot AI</span>
-              <span id="activeModelBadge" class="text-[9px] bg-white/15 text-white px-1.5 py-0.5 rounded font-mono">Gemini</span>
+              <span id="activeModelBadge" class="text-[9px] bg-white/15 text-white px-1.5 py-0.5 rounded font-mono">Gemini 3.5 Lite</span>
             </h3>
             <p class="text-[10px] text-white/70">Live ledger context active</p>
           </div>
@@ -513,7 +513,7 @@
           </div>
           <div class="bg-sage-bg p-3 rounded-2xl rounded-tl-sm text-sage-ink border border-sage-border leading-relaxed max-w-[85%]">
             <p class="font-semibold">Hello!</p>
-            <p class="mt-1 text-sage-muted">Powered by Google AI Studio (Gemini). Your live ledger, loan APRs, and monthly baselines are loaded. What should we optimize today?</p>
+            <p class="mt-1 text-sage-muted">Powered by Google AI Studio (Gemini 3.5 Lite). Your live ledger, loan APRs, and monthly baselines are loaded. What should we optimize today?</p>
           </div>
         </div>
       </div>
@@ -1536,7 +1536,7 @@
             "Content-Type": "application/json"
           },
           body: JSON.stringify({
-            model: "gemini-2.5-flash-lite",
+            model: "gemini-3.5-flash-lite",
             messages: [{ role: "system", content: sys }, ...chatConversationHistory, { role: "user", content: q }],
             temperature: 0.3
           })
