@@ -72,7 +72,6 @@
   <!-- ========================================== -->
   <div id="authScreen" class="min-h-screen flex items-center justify-center p-4 bg-sage-bg">
     <div class="max-w-md w-full sage-card p-10 text-center space-y-6">
-      <!-- WealthPilot SVG Logo Mark -->
       <div class="flex flex-col items-center gap-3">
         <div class="w-12 h-12 rounded-xl bg-sage-ink flex items-center justify-center shadow-sm">
           <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -473,16 +472,16 @@
       </div>
     </main>
 
-    <!-- FLOATING GROQ AI CHAT BUTTON -->
+    <!-- FLOATING AI CHAT BUTTON -->
     <div class="fixed bottom-6 right-6 z-40">
-      <button onclick="toggleGroqChatDrawer()" class="flex items-center gap-2 bg-sage-ink hover:bg-neutral-800 text-white font-semibold px-5 py-3 rounded-full shadow-lg transition-all transform hover:-translate-y-0.5">
+      <button onclick="toggleAiChatDrawer()" class="flex items-center gap-2 bg-sage-ink hover:bg-neutral-800 text-white font-semibold px-5 py-3 rounded-full shadow-lg transition-all transform hover:-translate-y-0.5">
         <i class="fa-solid fa-wand-magic-sparkles text-sage-amber"></i>
         <span class="text-xs tracking-wide">Ask Advisor</span>
       </button>
     </div>
 
     <!-- AI Chat Drawer -->
-    <div id="groqChatDrawer" class="fixed inset-y-0 right-0 max-w-md w-full bg-sage-card shadow-2xl z-50 transform translate-x-full transition-transform duration-300 ease-in-out border-l border-sage-border flex flex-col">
+    <div id="aiChatDrawer" class="fixed inset-y-0 right-0 max-w-md w-full bg-sage-card shadow-2xl z-50 transform translate-x-full transition-transform duration-300 ease-in-out border-l border-sage-border flex flex-col">
       <div class="p-4 border-b border-sage-border bg-sage-ink text-white flex items-center justify-between">
         <div class="flex items-center gap-2.5">
           <div class="w-8 h-8 rounded-lg bg-sage-amber text-white flex items-center justify-center font-bold text-sm">
@@ -491,14 +490,14 @@
           <div>
             <h3 class="font-semibold text-sm leading-tight flex items-center gap-1.5">
               <span>WealthPilot AI</span>
-              <span id="activeModelBadge" class="text-[9px] bg-white/15 text-white px-1.5 py-0.5 rounded font-mono">GPT-OSS 120B</span>
+              <span id="activeModelBadge" class="text-[9px] bg-white/15 text-white px-1.5 py-0.5 rounded font-mono">Gemini</span>
             </h3>
             <p class="text-[10px] text-white/70">Live ledger context active</p>
           </div>
         </div>
         <div class="flex items-center gap-1">
-          <button onclick="openGroqKeyModal()" title="Manage Groq Key" class="p-2 text-white/70 hover:text-white rounded-lg hover:bg-white/10 text-xs"><i class="fa-solid fa-key"></i></button>
-          <button onclick="toggleGroqChatDrawer()" class="p-2 text-white/70 hover:text-white rounded-lg hover:bg-white/10 text-sm"><i class="fa-solid fa-xmark"></i></button>
+          <button onclick="openAiKeyModal()" title="Manage Google AI Studio Key" class="p-2 text-white/70 hover:text-white rounded-lg hover:bg-white/10 text-xs"><i class="fa-solid fa-key"></i></button>
+          <button onclick="toggleAiChatDrawer()" class="p-2 text-white/70 hover:text-white rounded-lg hover:bg-white/10 text-sm"><i class="fa-solid fa-xmark"></i></button>
         </div>
       </div>
 
@@ -514,7 +513,7 @@
           </div>
           <div class="bg-sage-bg p-3 rounded-2xl rounded-tl-sm text-sage-ink border border-sage-border leading-relaxed max-w-[85%]">
             <p class="font-semibold">Hello!</p>
-            <p class="mt-1 text-sage-muted">Your live ledger, loan APRs, and monthly baselines are loaded. What should we optimize today?</p>
+            <p class="mt-1 text-sage-muted">Powered by Google AI Studio (Gemini). Your live ledger, loan APRs, and monthly baselines are loaded. What should we optimize today?</p>
           </div>
         </div>
       </div>
@@ -527,25 +526,25 @@
       <div class="p-3 border-t border-sage-border bg-sage-card">
         <form onsubmit="handleSendUserMessage(event)" class="flex items-center gap-2">
           <input type="text" id="chatUserInput" placeholder="Ask about loans, SIPs, or spending..." class="flex-1 bg-sage-bg border border-sage-border rounded-xl px-3.5 py-2.5 text-xs text-sage-ink focus:outline-none focus:ring-2 focus:ring-sage-amber">
-          <button type="submit" class="bg-sage-amber hover:bg-sage-amberHover text-white font-bold rounded-xl w-9 h-9 flex items-center justify-center flex-shrink-0 transition-all">
+          <button type="submit" id="chatSendBtn" class="bg-sage-amber hover:bg-sage-amberHover text-white font-bold rounded-xl w-9 h-9 flex items-center justify-center flex-shrink-0 transition-all">
             <i class="fa-solid fa-paper-plane text-xs"></i>
           </button>
         </form>
       </div>
     </div>
 
-    <!-- Groq Key Modal -->
-    <div id="groqKeyModal" class="fixed inset-0 bg-sage-ink/40 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <!-- Google AI Studio API Key Modal -->
+    <div id="aiKeyModal" class="fixed inset-0 bg-sage-ink/40 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
       <div class="sage-card shadow-xl max-w-md w-full p-6 space-y-4">
         <div class="flex items-center justify-between pb-3 border-b border-sage-border">
-          <h3 class="font-semibold text-sage-ink text-sm">Configure Groq API Key</h3>
-          <button onclick="closeGroqKeyModal()" class="text-sage-muted hover:text-sage-ink"><i class="fa-solid fa-xmark"></i></button>
+          <h3 class="font-semibold text-sage-ink text-sm">Configure Google AI Studio Key</h3>
+          <button onclick="closeAiKeyModal()" class="text-sage-muted hover:text-sage-ink"><i class="fa-solid fa-xmark"></i></button>
         </div>
-        <p class="text-xs text-sage-muted">Get a free key from <a href="https://console.groq.com/keys" target="_blank" class="text-sage-amber font-semibold underline">console.groq.com/keys</a>.</p>
-        <input type="password" id="groqApiKeyInput" placeholder="gsk_..." class="w-full text-xs bg-sage-bg border border-sage-border rounded-lg px-3 py-2 text-sage-ink">
+        <p class="text-xs text-sage-muted">Get a free key from <a href="https://aistudio.google.com/apikey" target="_blank" class="text-sage-amber font-semibold underline">aistudio.google.com/apikey</a>. Stored locally in your browser.</p>
+        <input type="password" id="aiApiKeyInput" placeholder="AIza..." class="w-full text-xs bg-sage-bg border border-sage-border rounded-lg px-3 py-2 text-sage-ink font-mono">
         <div class="flex justify-end gap-2 pt-2 border-t border-sage-border">
-          <button onclick="closeGroqKeyModal()" class="px-4 py-2 rounded-lg text-xs font-semibold text-sage-muted">Cancel</button>
-          <button onclick="saveGroqApiKey()" class="px-4 py-2 rounded-lg text-xs font-semibold bg-sage-ink text-white">Save Key</button>
+          <button onclick="closeAiKeyModal()" class="px-4 py-2 rounded-lg text-xs font-semibold text-sage-muted">Cancel</button>
+          <button onclick="saveAiApiKey()" class="px-4 py-2 rounded-lg text-xs font-semibold bg-sage-ink text-white">Save Key</button>
         </div>
       </div>
     </div>
@@ -745,7 +744,7 @@
     let unsubscribeFirestore = null;
     const STORAGE_KEY = "wealthpilot_v9_sage_mist";
     const FALLBACK_KEYS = ["wealthpilot_v8_atelier", "wealthpilot_v7_cyber_emerald", "wealthpilot_v6_isolated_periods"];
-    const GROQ_KEY_STORAGE = "wealthpilot_groq_key";
+    const AI_KEY_STORAGE = "wealthpilot_gemini_key";
 
     const now = new Date();
     let activeMainView = 'annual';
@@ -757,7 +756,6 @@
     let annualChartInstance = null;
 
     const MONTH_NAMES = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-    // Variable lifestyle sub-categories eligible for Anomaly Watch (excludes fixed loans & SIPs)
     const VARIABLE_ANOMALY_SUBS = new Set(['dining','movies','travel','apparel','hobbies','groceries','utilities','healthcare','commute']);
 
     const SUB_CATEGORY_MAP = {
@@ -970,7 +968,6 @@
       });
 
       const loggedCount = monthRows.length;
-      // Compute active baseline per sub-category using ONLY months where that sub-category was logged
       const activeAvgSubCats = {};
       Object.entries(ytdSubCats).forEach(([sub, val]) => {
         activeAvgSubCats[sub] = subCatCounts[sub] ? val / subCatCounts[sub] : 0;
@@ -1033,7 +1030,6 @@
       document.getElementById("annSavingsPct").textContent = `${savRate}%`;
       document.getElementById("annSavingsBar").style.width = `${Math.min(100, savRate)}%`;
 
-      // Annual Matrix (Only show logged months unless toggled)
       const tbody = document.getElementById("annualMatrixBody");
       tbody.innerHTML = "";
       const rowMap = {};
@@ -1060,7 +1056,6 @@
         tbody.innerHTML = `<tr><td colspan="6" class="py-6 text-center text-sage-muted text-xs">No months logged for ${activeYear} yet.</td></tr>`;
       }
 
-      // Chart
       const ctx = document.getElementById("annualTrajectoryChart").getContext("2d");
       const labels = [], inflowArr = [], outflowArr = [], surplusArr = [];
       agg.monthRows.forEach(r => {
@@ -1091,7 +1086,6 @@
         }
       });
 
-      // Maslow Structural Breakdown
       const grid = document.getElementById("annualMaslowGrid");
       grid.innerHTML = "";
       [
@@ -1113,7 +1107,6 @@
           </div>${rows}</div>`;
       });
 
-      // Assets Grid
       const assetsEl = document.getElementById("dashAssetsGrid");
       assetsEl.innerHTML = "";
       (appStore.assets || []).forEach(a => {
@@ -1159,7 +1152,6 @@
       const savRate = t.totalInflow > 0 ? ((t.totalSavings / t.totalInflow) * 100).toFixed(1) : 0;
       document.getElementById("pulseSavingsRateTag").textContent = `${savRate}% invested`;
 
-      // Lifestyle Anomaly Watch (only variable categories, only when >=2 months have data for that sub-category)
       const anomEl = document.getElementById("pulseAnomaliesContainer");
       anomEl.innerHTML = "";
       const anomalies = [];
@@ -1188,7 +1180,6 @@
         });
       }
 
-      // Debt Avalanche Allocator
       const allocEl = document.getElementById("pulseAllocatorContent");
       const loans = (period.categories.find(c => c.id === 'loans')?.items || []).filter(l => l.interestRate > 0).sort((a, b) => b.interestRate - a.interestRate);
       if (t.surplus > 0 && loans.length > 0) {
@@ -1206,7 +1197,6 @@
         allocEl.innerHTML = `<p>Add income and loan APRs in <strong>Monthly Log</strong> for ${currentPeriodKey} to generate a prepayment split.</p>`;
       }
 
-      // Compact Grouped Maslow Variance Breakdown (hides ₹0 rows)
       const varEl = document.getElementById("pulseVarianceBars");
       varEl.innerHTML = "";
       [
@@ -1492,34 +1482,91 @@
     function nextQuestion() { const sel = document.querySelector('input[name="adv_q"]:checked'); if (sel) appStore.surveyAnswers[QUESTIONS[currentQuestionIdx].key] = sel.value; if (currentQuestionIdx < QUESTIONS.length - 1) { currentQuestionIdx++; renderQuestionStep(); } else closeAdvisorModal(); }
     function prevQuestion() { if (currentQuestionIdx > 0) { currentQuestionIdx--; renderQuestionStep(); } }
 
-    // --- GROQ AI CHAT ---
-    function toggleGroqChatDrawer() { const d = document.getElementById("groqChatDrawer"); const c = d.classList.contains("translate-x-full"); d.classList.toggle("translate-x-full"); if (c && !localStorage.getItem(GROQ_KEY_STORAGE)) setTimeout(openGroqKeyModal, 400); }
-    function openGroqKeyModal() { document.getElementById("groqApiKeyInput").value = localStorage.getItem(GROQ_KEY_STORAGE) || ""; document.getElementById("groqKeyModal").classList.remove("hidden"); }
-    function closeGroqKeyModal() { document.getElementById("groqKeyModal").classList.add("hidden"); }
-    function saveGroqApiKey() { const k = document.getElementById("groqApiKeyInput").value.trim(); if (!k) return alert("Enter a valid key."); localStorage.setItem(GROQ_KEY_STORAGE, k); closeGroqKeyModal(); }
-    function clearChatHistory() { chatConversationHistory = []; document.getElementById("chatMessagesContainer").innerHTML = ""; }
-    function sendQuickPrompt(t) { document.getElementById("chatUserInput").value = t; handleSendUserMessage(new Event('submit')); }
+    // --- GOOGLE AI STUDIO (GEMINI API) CHAT ---
+    function toggleAiChatDrawer() {
+      const d = document.getElementById("aiChatDrawer");
+      const opening = d.classList.contains("translate-x-full");
+      d.classList.toggle("translate-x-full");
+      if (opening && !localStorage.getItem(AI_KEY_STORAGE)) setTimeout(openAiKeyModal, 300);
+    }
+    function openAiKeyModal() {
+      document.getElementById("aiApiKeyInput").value = localStorage.getItem(AI_KEY_STORAGE) || "";
+      document.getElementById("aiKeyModal").classList.remove("hidden");
+    }
+    function closeAiKeyModal() { document.getElementById("aiKeyModal").classList.add("hidden"); }
+    function saveAiApiKey() {
+      const k = document.getElementById("aiApiKeyInput").value.trim();
+      if (!k) return alert("Please enter a valid Google AI Studio API key starting with AIza...");
+      localStorage.setItem(AI_KEY_STORAGE, k);
+      closeAiKeyModal();
+    }
+    function clearChatHistory() {
+      chatConversationHistory = [];
+      document.getElementById("chatMessagesContainer").innerHTML = "";
+    }
+    function sendQuickPrompt(t) {
+      document.getElementById("chatUserInput").value = t;
+      handleSendUserMessage(new Event('submit'));
+    }
+
     async function handleSendUserMessage(e) {
       if (e) e.preventDefault();
-      const input = document.getElementById("chatUserInput"), q = input.value.trim(); if (!q) return;
-      const apiKey = localStorage.getItem(GROQ_KEY_STORAGE); if (!apiKey) return openGroqKeyModal();
-      input.value = ""; appendMsg("user", q);
+      const input = document.getElementById("chatUserInput");
+      const sendBtn = document.getElementById("chatSendBtn");
+      const q = input.value.trim();
+      if (!q) return;
+
+      const apiKey = localStorage.getItem(AI_KEY_STORAGE);
+      if (!apiKey) return openAiKeyModal();
+
+      input.value = "";
+      appendMsg("user", q);
+      sendBtn.disabled = true;
+
       const t = calculatePeriodTotals(getActivePeriod());
-      const loans = (getActivePeriod().categories.find(c => c.id === 'loans')?.items || []).map(i => `${i.name}: ${formatMoney(i.amount)}/mo @ ${i.interestRate}%`).join("; ");
+      const loans = (getActivePeriod().categories.find(c => c.id === 'loans')?.items || [])
+        .map(i => `${i.name}: ${formatMoney(i.amount)}/mo @ ${i.interestRate}%`).join("; ");
       const sys = `You are WealthPilot, a concise fiduciary advisor. Period ${currentPeriodKey}: Inflow ${formatMoney(t.totalInflow)}, Outflow ${formatMoney(t.totalOutflow)}, Surplus ${formatMoney(t.surplus)}, Net Worth ${formatMoney(t.netWorth)}. Loans: ${loans || 'None'}.`;
+
       try {
-        const res = await fetch("https://api.groq.com/openai/v1/chat/completions", { method: "POST", headers: { "Authorization": `Bearer ${apiKey}`, "Content-Type": "application/json" }, body: JSON.stringify({ model: "openai/gpt-oss-120b", messages: [{ role: "system", content: sys }, ...chatConversationHistory, { role: "user", content: q }], temperature: 0.3 }) });
-        const data = await res.json(); const reply = data.choices?.[0]?.message?.content || "No response.";
+        const res = await fetch("https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", {
+          method: "POST",
+          headers: {
+            "Authorization": `Bearer ${apiKey}`,
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            model: "gemini-2.5-flash-lite",
+            messages: [{ role: "system", content: sys }, ...chatConversationHistory, { role: "user", content: q }],
+            temperature: 0.3
+          })
+        });
+
+        const data = await res.json();
+        if (!res.ok || data.error) {
+          throw new Error(data.error?.message || `HTTP ${res.status}: Check your Google AI Studio API key.`);
+        }
+
+        const reply = data.choices?.[0]?.message?.content;
+        if (!reply) throw new Error("Empty response returned by Gemini API.");
+
         chatConversationHistory.push({ role: "user", content: q }, { role: "assistant", content: reply });
         appendMsg("assistant", reply);
-      } catch (err) { appendMsg("assistant", "Error: " + err.message); }
+      } catch (err) {
+        appendMsg("assistant", `Error: ${err.message}`);
+      } finally {
+        sendBtn.disabled = false;
+      }
     }
+
     function appendMsg(role, text) {
-      const c = document.getElementById("chatMessagesContainer"), d = document.createElement("div");
+      const c = document.getElementById("chatMessagesContainer");
+      const d = document.createElement("div");
       const safe = text.replace(/</g, '&lt;').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
       d.className = role === "user" ? "flex justify-end" : "flex justify-start";
       d.innerHTML = `<div class="p-3 rounded-2xl text-xs max-w-[85%] leading-relaxed ${role === 'user' ? 'bg-sage-ink text-white' : 'bg-sage-bg text-sage-ink border border-sage-border'}">${safe}</div>`;
-      c.appendChild(d); c.scrollTop = c.scrollHeight;
+      c.appendChild(d);
+      c.scrollTop = c.scrollHeight;
     }
 
     document.getElementById("currencySelector").addEventListener("change", (e) => { appStore.currency = e.target.value; saveStore(); });
