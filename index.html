@@ -3,34 +3,31 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WealthPilot Pro — Atelier Finance</title>
+  <title>WealthPilot Pro — Sage Mist & Pine</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            atelier: {
-              bg: '#F7F6F2',
-              surface: '#EFECE5',
-              card: '#FFFFFF',
-              border: '#E6E4DD',
-              ink: '#111315',
-              muted: '#64625D',
-              copper: '#C85A32',
-              copperHover: '#B24C27',
-              sage: '#2D6A4F',
-              sageLight: '#E8F2ED',
-              amber: '#B45309',
+            sage: {
+              bg: '#E7ECE8',
+              card: '#F3F6F4',
+              subtle: '#EAEFE9',
+              border: '#CED7D0',
+              ink: '#16241E',
+              muted: '#52635B',
+              amber: '#D97706',
+              amberHover: '#B45309',
               amberLight: '#FEF3C7',
-              rose: '#B42318',
-              roseLight: '#FEE4E2'
+              emerald: '#047857',
+              emeraldLight: '#D1FAE5',
+              terra: '#C2410C',
+              terraLight: '#FFEDD5'
             }
           },
           fontFamily: {
-            serif: ['Instrument Serif', 'Georgia', 'serif'],
-            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace']
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif']
           }
         }
       }
@@ -40,31 +37,27 @@
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
     body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: #F7F6F2;
-      color: #111315;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #E7ECE8;
+      color: #16241E;
+      -webkit-font-smoothing: antialiased;
     }
-    .font-serif-kpi { font-family: 'Instrument Serif', Georgia, serif; letter-spacing: -0.02em; }
-    .font-mono-code { font-family: 'JetBrains Mono', monospace; }
-    .atelier-card {
-      background: #FFFFFF;
-      border: 1px solid #E6E4DD;
-      border-radius: 16px;
+    .tabular { font-variant-numeric: tabular-nums; }
+    .sage-card {
+      background: #F3F6F4;
+      border: 1px solid #CED7D0;
+      border-radius: 14px;
     }
-    .atelier-subtle {
-      background: #F7F6F2;
-      border: 1px solid #E6E4DD;
-      border-radius: 12px;
+    .sage-subtle {
+      background: #E7ECE8;
+      border: 1px solid #CED7D0;
+      border-radius: 10px;
     }
     .custom-scrollbar::-webkit-scrollbar { width: 5px; height: 5px; }
-    .custom-scrollbar::-webkit-scrollbar-track { background: #F7F6F2; }
-    .custom-scrollbar::-webkit-scrollbar-thumb { background: #D1CEC5; border-radius: 4px; }
-    .top-accent-line {
-      height: 3px;
-      background: linear-gradient(90deg, #111315 0%, #C85A32 50%, #2D6A4F 100%);
-    }
+    .custom-scrollbar::-webkit-scrollbar-track { background: #E7ECE8; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #B5C2B8; border-radius: 4px; }
   </style>
 
   <!-- Firebase Compatibility SDKs -->
@@ -72,25 +65,33 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
 </head>
-<body class="bg-atelier-bg text-atelier-ink antialiased min-h-screen relative pb-24 selection:bg-atelier-copper selection:text-white">
-  <div class="top-accent-line w-full fixed top-0 left-0 z-50"></div>
+<body class="bg-sage-bg text-sage-ink min-h-screen relative pb-24 selection:bg-sage-amber selection:text-white">
 
   <!-- ========================================== -->
   <!-- 1. AUTH SCREEN                             -->
   <!-- ========================================== -->
-  <div id="authScreen" class="min-h-screen flex items-center justify-center p-4 bg-atelier-bg">
-    <div class="max-w-md w-full atelier-card p-10 text-center space-y-6 shadow-sm">
-      <div class="w-12 h-12 rounded-xl bg-atelier-ink text-white mx-auto flex items-center justify-center text-xl">
-        <span class="font-serif italic text-2xl">W</span>
+  <div id="authScreen" class="min-h-screen flex items-center justify-center p-4 bg-sage-bg">
+    <div class="max-w-md w-full sage-card p-10 text-center space-y-6">
+      <!-- WealthPilot SVG Logo Mark -->
+      <div class="flex flex-col items-center gap-3">
+        <div class="w-12 h-12 rounded-xl bg-sage-ink flex items-center justify-center shadow-sm">
+          <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M5 22L12.5 14.5L17.5 19.5L26 10" stroke="#F3F6F4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M20.5 10H26V15.5" stroke="#D97706" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="12.5" cy="14.5" r="2" fill="#D97706"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-2xl font-bold tracking-tight text-sage-ink">WealthPilot <span class="text-xs font-semibold text-sage-amber align-top">PRO</span></h1>
+          <p class="text-xs text-sage-muted mt-1">Personal Finance & Portfolio Telemetry</p>
+        </div>
       </div>
-      <div class="space-y-1.5">
-        <h1 class="font-serif text-4xl text-atelier-ink tracking-tight">WealthPilot Pro</h1>
-        <p class="text-xs uppercase tracking-[0.18em] text-atelier-copper font-semibold">Atelier Finance • Private Ledger</p>
-      </div>
-      <p class="text-sm text-atelier-muted leading-relaxed">
-        Dual-lens financial clarity: annualized structural patterns and monthly behavioral pulses, synced securely to the cloud.
+
+      <p class="text-sm text-sage-muted leading-relaxed">
+        Annualized structural clarity paired with tactical monthly pulses. Synced privately to Firebase Cloud.
       </p>
-      <button onclick="handleGoogleSignIn()" class="w-full py-3.5 px-4 bg-atelier-ink hover:bg-neutral-800 text-white font-semibold rounded-xl flex items-center justify-center gap-3 transition-all text-sm">
+
+      <button onclick="handleGoogleSignIn()" class="w-full py-3 px-4 bg-sage-ink hover:bg-neutral-800 text-white font-semibold rounded-xl flex items-center justify-center gap-3 transition-all text-sm">
         <svg class="w-4 h-4 bg-white rounded-full p-0.5" viewBox="0 0 24 24">
           <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.8-2.4 3.66v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.15z"/>
           <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.33 24 12 24z"/>
@@ -99,45 +100,50 @@
         </svg>
         <span>Continue with Google</span>
       </button>
-      <p class="text-[11px] text-atelier-muted">Encrypted personal ledger synced via Firebase Firestore.</p>
     </div>
   </div>
 
   <!-- ========================================== -->
   <!-- 2. MAIN APPLICATION                        -->
   <!-- ========================================== -->
-  <div id="appScreen" class="hidden pt-[3px]">
+  <div id="appScreen" class="hidden">
     <!-- Top Header -->
-    <header class="bg-atelier-card/90 backdrop-blur-md border-b border-atelier-border sticky top-[3px] z-30">
+    <header class="bg-sage-card/95 backdrop-blur-md border-b border-sage-border sticky top-0 z-30">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-        <div class="flex items-center gap-3">
-          <div class="w-9 h-9 rounded-lg bg-atelier-ink text-white flex items-center justify-center flex-shrink-0">
-            <span class="font-serif italic text-xl leading-none">W</span>
+        <!-- Brand Logo + Wordmark -->
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-sage-ink flex items-center justify-center flex-shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M5 22L12.5 14.5L17.5 19.5L26 10" stroke="#F3F6F4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M20.5 10H26V15.5" stroke="#D97706" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="12.5" cy="14.5" r="2" fill="#D97706"/>
+            </svg>
           </div>
           <div class="leading-tight">
-            <div class="flex items-center gap-2">
-              <span class="font-bold text-sm tracking-tight text-atelier-ink">WealthPilot</span>
-              <span class="text-[10px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded bg-atelier-surface text-atelier-copper border border-atelier-border">Pro</span>
+            <div class="flex items-center gap-1.5">
+              <span class="font-bold text-sm tracking-tight text-sage-ink">WealthPilot</span>
+              <span class="text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-sage-bg text-sage-amber border border-sage-border">Pro</span>
             </div>
-            <p class="text-[10px] text-atelier-muted" id="syncStatus">Cloud Synced</p>
+            <p class="text-[10px] text-sage-muted" id="syncStatus">Cloud Synced</p>
           </div>
         </div>
 
-        <!-- 3-View Navigation Pill Bar -->
-        <nav class="hidden lg:flex items-center p-1 bg-atelier-surface rounded-xl border border-atelier-border gap-0.5">
-          <button onclick="switchMainView('annual')" id="navTabAnnual" class="px-4 py-1.5 rounded-lg text-xs font-semibold transition-all bg-atelier-ink text-white">
-            ◈ Annual Overview
+        <!-- 3-View Navigation Bar -->
+        <nav class="hidden lg:flex items-center p-1 bg-sage-bg rounded-xl border border-sage-border gap-0.5">
+          <button onclick="switchMainView('annual')" id="navTabAnnual" class="px-4 py-1.5 rounded-lg text-xs font-semibold transition-all bg-sage-ink text-white">
+            Annual Overview
           </button>
-          <button onclick="switchMainView('pulse')" id="navTabPulse" class="px-4 py-1.5 rounded-lg text-xs font-semibold transition-all text-atelier-muted hover:text-atelier-ink">
-            ◷ Monthly Pulse
+          <button onclick="switchMainView('pulse')" id="navTabPulse" class="px-4 py-1.5 rounded-lg text-xs font-semibold transition-all text-sage-muted hover:text-sage-ink">
+            Monthly Pulse
           </button>
-          <button onclick="switchMainView('log')" id="navTabLog" class="px-4 py-1.5 rounded-lg text-xs font-semibold transition-all text-atelier-muted hover:text-atelier-ink">
-            ≡ Monthly Log
+          <button onclick="switchMainView('log')" id="navTabLog" class="px-4 py-1.5 rounded-lg text-xs font-semibold transition-all text-sage-muted hover:text-sage-ink">
+            Monthly Log
           </button>
         </nav>
 
+        <!-- Actions -->
         <div class="flex items-center gap-2">
-          <select id="currencySelector" class="bg-atelier-bg border border-atelier-border text-xs font-semibold rounded-lg px-2.5 py-1.5 text-atelier-ink focus:outline-none focus:ring-2 focus:ring-atelier-copper">
+          <select id="currencySelector" class="bg-sage-bg border border-sage-border text-xs font-semibold rounded-lg px-2.5 py-1.5 text-sage-ink focus:outline-none focus:ring-2 focus:ring-sage-amber">
             <option value="₹" selected>INR (₹)</option>
             <option value="$">USD ($)</option>
             <option value="€">EUR (€)</option>
@@ -145,50 +151,49 @@
             <option value="A$">AUD (A$)</option>
           </select>
 
-          <button onclick="openImportModal()" title="Import Bank Statement / CSV" class="px-3 py-1.5 border border-atelier-border bg-atelier-bg hover:border-atelier-copper text-atelier-ink rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5">
-            <i class="fa-solid fa-file-excel text-atelier-sage"></i>
+          <button onclick="openImportModal()" title="Import Bank Statement / CSV" class="px-3 py-1.5 border border-sage-border bg-sage-bg hover:border-sage-amber text-sage-ink rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5">
+            <i class="fa-solid fa-file-excel text-sage-emerald"></i>
             <span class="hidden sm:inline">Import</span>
           </button>
 
-          <button onclick="exportDataBackup()" title="Download JSON Backup" class="p-2 border border-atelier-border bg-atelier-bg hover:border-atelier-ink text-atelier-muted hover:text-atelier-ink rounded-lg text-xs">
+          <button onclick="exportDataBackup()" title="Download JSON Backup" class="p-2 border border-sage-border bg-sage-bg hover:border-sage-ink text-sage-muted hover:text-sage-ink rounded-lg text-xs">
             <i class="fa-solid fa-download"></i>
           </button>
 
-          <button onclick="openAdvisorModal()" title="Advisor Preferences" class="p-2 border border-atelier-border bg-atelier-bg hover:border-atelier-copper text-atelier-muted hover:text-atelier-copper rounded-lg text-xs">
+          <button onclick="openAdvisorModal()" title="Advisor Preferences" class="p-2 border border-sage-border bg-sage-bg hover:border-sage-amber text-sage-muted hover:text-sage-amber rounded-lg text-xs">
             <i class="fa-solid fa-sliders"></i>
           </button>
 
-          <button onclick="openProfileModal()" class="flex items-center gap-2 pl-1 pr-2.5 py-1 bg-atelier-bg hover:border-atelier-ink border border-atelier-border rounded-lg">
-            <img id="navUserAvatar" src="https://ui-avatars.com/api/?name=User&background=111315&color=fff" class="w-6 h-6 rounded-full object-cover">
-            <span id="navUserName" class="text-xs font-semibold text-atelier-ink hidden sm:inline">Account</span>
+          <button onclick="openProfileModal()" class="flex items-center gap-2 pl-1 pr-2.5 py-1 bg-sage-bg hover:border-sage-ink border border-sage-border rounded-lg">
+            <img id="navUserAvatar" src="https://ui-avatars.com/api/?name=User&background=16241E&color=fff" class="w-6 h-6 rounded-full object-cover">
+            <span id="navUserName" class="text-xs font-semibold text-sage-ink hidden sm:inline">Account</span>
           </button>
         </div>
       </div>
     </header>
 
-    <!-- Mobile / Tablet 3-View Nav -->
-    <div class="lg:hidden bg-atelier-card border-b border-atelier-border px-3 py-2 flex gap-1.5">
-      <button onclick="switchMainView('annual')" id="mobTabAnnual" class="flex-1 py-2 rounded-lg text-[11px] font-semibold bg-atelier-ink text-white">◈ Annual</button>
-      <button onclick="switchMainView('pulse')" id="mobTabPulse" class="flex-1 py-2 rounded-lg text-[11px] font-semibold bg-atelier-surface text-atelier-muted">◷ Pulse</button>
-      <button onclick="switchMainView('log')" id="mobTabLog" class="flex-1 py-2 rounded-lg text-[11px] font-semibold bg-atelier-surface text-atelier-muted">≡ Log</button>
+    <!-- Mobile 3-View Nav -->
+    <div class="lg:hidden bg-sage-card border-b border-sage-border px-3 py-2 flex gap-1.5">
+      <button onclick="switchMainView('annual')" id="mobTabAnnual" class="flex-1 py-2 rounded-lg text-[11px] font-semibold bg-sage-ink text-white">Annual</button>
+      <button onclick="switchMainView('pulse')" id="mobTabPulse" class="flex-1 py-2 rounded-lg text-[11px] font-semibold bg-sage-bg text-sage-muted">Pulse</button>
+      <button onclick="switchMainView('log')" id="mobTabLog" class="flex-1 py-2 rounded-lg text-[11px] font-semibold bg-sage-bg text-sage-muted">Log</button>
     </div>
 
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 space-y-6">
 
       <!-- ========================================== -->
-      <!-- VIEW A: ◈ ANNUAL OVERVIEW (STRUCTURAL)     -->
+      <!-- VIEW A: ANNUAL OVERVIEW                    -->
       <!-- ========================================== -->
       <div id="viewAnnual" class="space-y-6">
-        <!-- Header & Year Picker -->
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-2 border-b border-atelier-border">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-3 border-b border-sage-border">
           <div>
-            <p class="text-[11px] uppercase tracking-[0.16em] text-atelier-copper font-semibold">Macro & Structural Patterns</p>
-            <h2 class="font-serif text-4xl sm:text-5xl text-atelier-ink mt-1">Annual Overview</h2>
-            <p class="text-xs text-atelier-muted mt-1" id="annualSubtitle">Cumulative trajectory across logged months • Resets every January</p>
+            <p class="text-[11px] uppercase tracking-wider text-sage-amber font-semibold">Structural & YTD Patterns</p>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-sage-ink mt-0.5">Annual Overview</h2>
+            <p class="text-xs text-sage-muted mt-1">Aggregated across logged months • Resets every January</p>
           </div>
           <div class="flex items-center gap-2">
-            <span class="text-[11px] uppercase tracking-wider text-atelier-muted font-semibold">Fiscal Year</span>
-            <select id="annualYearSelector" onchange="onYearChange()" class="bg-atelier-card border border-atelier-border rounded-xl px-4 py-2 text-sm font-bold font-mono-code text-atelier-ink focus:outline-none focus:ring-2 focus:ring-atelier-copper">
+            <span class="text-[11px] uppercase tracking-wider text-sage-muted font-semibold">Year</span>
+            <select id="annualYearSelector" onchange="onYearChange()" class="bg-sage-card border border-sage-border rounded-xl px-4 py-2 text-sm font-bold tabular text-sage-ink focus:outline-none focus:ring-2 focus:ring-sage-amber">
               <option value="2025">2025</option>
               <option value="2026" selected>2026</option>
               <option value="2027">2027</option>
@@ -196,45 +201,45 @@
           </div>
         </div>
 
-        <!-- YTD Executive KPI Row -->
+        <!-- YTD KPI Row -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div class="atelier-card p-6 space-y-2">
-            <div class="flex items-center justify-between text-[11px] uppercase tracking-wider text-atelier-muted font-semibold">
+          <div class="sage-card p-5 space-y-1.5">
+            <div class="flex items-center justify-between text-[11px] uppercase tracking-wider text-sage-muted font-semibold">
               <span>Current Net Worth</span>
-              <span class="w-2 h-2 rounded-full bg-atelier-sage"></span>
+              <span class="w-2 h-2 rounded-full bg-sage-emerald"></span>
             </div>
-            <div class="font-serif-kpi text-4xl text-atelier-ink" id="annualNetWorth">₹0</div>
-            <p class="text-[11px] text-atelier-muted font-mono-code" id="annualNetWorthMeta">Assets − Debt Balance</p>
+            <div class="text-3xl font-bold tabular tracking-tight text-sage-ink" id="annualNetWorth">₹0</div>
+            <p class="text-[11px] text-sage-muted tabular" id="annualNetWorthMeta">Assets − Debt</p>
           </div>
 
-          <div class="atelier-card p-6 space-y-2">
-            <div class="text-[11px] uppercase tracking-wider text-atelier-muted font-semibold">YTD Cumulative Inflow</div>
-            <div class="font-serif-kpi text-4xl text-atelier-ink" id="annualYtdInflow">₹0</div>
-            <p class="text-[11px] text-atelier-muted font-mono-code" id="annualAvgInflow">Avg ₹0 / mo</p>
+          <div class="sage-card p-5 space-y-1.5">
+            <div class="text-[11px] uppercase tracking-wider text-sage-muted font-semibold">YTD Inflow</div>
+            <div class="text-3xl font-bold tabular tracking-tight text-sage-ink" id="annualYtdInflow">₹0</div>
+            <p class="text-[11px] text-sage-muted tabular" id="annualAvgInflow">Avg ₹0 / mo</p>
           </div>
 
-          <div class="atelier-card p-6 space-y-2">
-            <div class="text-[11px] uppercase tracking-wider text-atelier-muted font-semibold">YTD Cumulative Outflow</div>
-            <div class="font-serif-kpi text-4xl text-atelier-copper" id="annualYtdOutflow">₹0</div>
-            <p class="text-[11px] text-atelier-muted font-mono-code" id="annualBurnRate">Avg burn ₹0 / mo</p>
+          <div class="sage-card p-5 space-y-1.5">
+            <div class="text-[11px] uppercase tracking-wider text-sage-muted font-semibold">YTD Outflow</div>
+            <div class="text-3xl font-bold tabular tracking-tight text-sage-terra" id="annualYtdOutflow">₹0</div>
+            <p class="text-[11px] text-sage-muted tabular" id="annualBurnRate">Avg burn ₹0 / mo</p>
           </div>
 
-          <div class="atelier-card p-6 space-y-2 bg-atelier-sageLight/50 border-atelier-sage/20">
-            <div class="text-[11px] uppercase tracking-wider text-atelier-sage font-semibold">YTD Savings Rate</div>
-            <div class="font-serif-kpi text-4xl text-atelier-sage" id="annualSavingsRate">0%</div>
-            <p class="text-[11px] text-atelier-sage/80 font-mono-code" id="annualYtdSurplus">YTD Surplus: ₹0</p>
+          <div class="sage-card p-5 space-y-1.5 bg-sage-emeraldLight/50 border-sage-emerald/25">
+            <div class="text-[11px] uppercase tracking-wider text-sage-emerald font-semibold">YTD Savings Rate</div>
+            <div class="text-3xl font-bold tabular tracking-tight text-sage-emerald" id="annualSavingsRate">0%</div>
+            <p class="text-[11px] text-sage-emerald font-medium tabular" id="annualYtdSurplus">YTD Surplus: ₹0</p>
           </div>
         </div>
 
-        <!-- Seasonality Signals & 12-Month Trajectory Chart -->
+        <!-- 12-Month Trajectory Chart + Seasonality -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div class="lg:col-span-8 atelier-card p-6 space-y-4">
-            <div class="flex items-center justify-between pb-3 border-b border-atelier-border">
+          <div class="lg:col-span-8 sage-card p-5 space-y-4">
+            <div class="flex items-center justify-between pb-3 border-b border-sage-border">
               <div>
-                <h3 class="font-bold text-sm text-atelier-ink">12-Month Cash Flow & Net Worth Trajectory</h3>
-                <p class="text-xs text-atelier-muted">January through December structural progression</p>
+                <h3 class="font-semibold text-sm text-sage-ink">Cash Flow & Surplus Trajectory</h3>
+                <p class="text-xs text-sage-muted">Month-by-month progression across logged periods</p>
               </div>
-              <span class="text-[11px] font-mono-code bg-atelier-surface px-2.5 py-1 rounded-lg text-atelier-muted border border-atelier-border" id="annualMonthsCount">0 / 12 logged</span>
+              <span class="text-[11px] tabular bg-sage-bg px-2.5 py-1 rounded-lg text-sage-muted border border-sage-border font-medium" id="annualMonthsCount">0 logged</span>
             </div>
             <div class="h-64 w-full">
               <canvas id="annualTrajectoryChart"></canvas>
@@ -242,59 +247,60 @@
           </div>
 
           <div class="lg:col-span-4 space-y-4">
-            <!-- Seasonality Callouts -->
-            <div class="atelier-card p-5 space-y-3">
-              <h3 class="font-bold text-sm text-atelier-ink flex items-center gap-2">
-                <i class="fa-solid fa-wave-square text-atelier-copper"></i> Seasonality & Extremes
+            <div class="sage-card p-5 space-y-3">
+              <h3 class="font-semibold text-sm text-sage-ink flex items-center gap-2">
+                <i class="fa-solid fa-wave-square text-sage-amber"></i> Seasonality & Extremes
               </h3>
-              <div class="atelier-subtle p-3 flex items-center justify-between text-xs">
+              <div class="sage-subtle p-3 flex items-center justify-between text-xs">
                 <div>
-                  <p class="text-[10px] uppercase tracking-wider text-atelier-muted font-semibold">Peak Spend Month</p>
-                  <p class="font-bold text-atelier-ink mt-0.5" id="peakSpendMonth">—</p>
+                  <p class="text-[10px] uppercase tracking-wider text-sage-muted font-semibold">Peak Spend Month</p>
+                  <p class="font-semibold text-sage-ink mt-0.5" id="peakSpendMonth">—</p>
                 </div>
-                <span class="font-mono-code font-bold text-atelier-copper" id="peakSpendAmt">₹0</span>
+                <span class="tabular font-bold text-sage-terra" id="peakSpendAmt">₹0</span>
               </div>
-              <div class="atelier-subtle p-3 flex items-center justify-between text-xs">
+              <div class="sage-subtle p-3 flex items-center justify-between text-xs">
                 <div>
-                  <p class="text-[10px] uppercase tracking-wider text-atelier-muted font-semibold">Best Saving Month</p>
-                  <p class="font-bold text-atelier-ink mt-0.5" id="bestSaveMonth">—</p>
+                  <p class="text-[10px] uppercase tracking-wider text-sage-muted font-semibold">Best Saving Month</p>
+                  <p class="font-semibold text-sage-ink mt-0.5" id="bestSaveMonth">—</p>
                 </div>
-                <span class="font-mono-code font-bold text-atelier-sage" id="bestSaveAmt">₹0</span>
+                <span class="tabular font-bold text-sage-emerald" id="bestSaveAmt">₹0</span>
               </div>
             </div>
 
-            <!-- Annual 50/30/20 Macro Score -->
-            <div class="atelier-card p-5 space-y-3">
-              <h3 class="font-bold text-sm text-atelier-ink">Annual 50 / 30 / 20 Allocation</h3>
+            <div class="sage-card p-5 space-y-3">
+              <h3 class="font-semibold text-sm text-sage-ink">Annual 50 / 30 / 20 Score</h3>
               <div class="space-y-2.5 text-xs">
                 <div>
-                  <div class="flex justify-between mb-1"><span class="text-atelier-muted font-medium">Needs & Loans (≤50%)</span><span id="annNeedsPct" class="font-mono-code font-bold">0%</span></div>
-                  <div class="w-full bg-atelier-surface rounded-full h-1.5"><div id="annNeedsBar" class="h-1.5 rounded-full bg-atelier-ink transition-all" style="width:0%"></div></div>
+                  <div class="flex justify-between mb-1"><span class="text-sage-muted font-medium">Needs & Loans (≤50%)</span><span id="annNeedsPct" class="tabular font-semibold">0%</span></div>
+                  <div class="w-full bg-sage-bg rounded-full h-1.5"><div id="annNeedsBar" class="h-1.5 rounded-full bg-sage-ink transition-all" style="width:0%"></div></div>
                 </div>
                 <div>
-                  <div class="flex justify-between mb-1"><span class="text-atelier-muted font-medium">Wants & Lifestyle (≤30%)</span><span id="annWantsPct" class="font-mono-code font-bold text-atelier-copper">0%</span></div>
-                  <div class="w-full bg-atelier-surface rounded-full h-1.5"><div id="annWantsBar" class="h-1.5 rounded-full bg-atelier-copper transition-all" style="width:0%"></div></div>
+                  <div class="flex justify-between mb-1"><span class="text-sage-muted font-medium">Wants & Lifestyle (≤30%)</span><span id="annWantsPct" class="tabular font-semibold text-sage-amber">0%</span></div>
+                  <div class="w-full bg-sage-bg rounded-full h-1.5"><div id="annWantsBar" class="h-1.5 rounded-full bg-sage-amber transition-all" style="width:0%"></div></div>
                 </div>
                 <div>
-                  <div class="flex justify-between mb-1"><span class="text-atelier-muted font-medium">Savings & SIPs (≥20%)</span><span id="annSavingsPct" class="font-mono-code font-bold text-atelier-sage">0%</span></div>
-                  <div class="w-full bg-atelier-surface rounded-full h-1.5"><div id="annSavingsBar" class="h-1.5 rounded-full bg-atelier-sage transition-all" style="width:0%"></div></div>
+                  <div class="flex justify-between mb-1"><span class="text-sage-muted font-medium">Savings & SIPs (≥20%)</span><span id="annSavingsPct" class="tabular font-semibold text-sage-emerald">0%</span></div>
+                  <div class="w-full bg-sage-bg rounded-full h-1.5"><div id="annSavingsBar" class="h-1.5 rounded-full bg-sage-emerald transition-all" style="width:0%"></div></div>
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Annual Ledger Matrix (Jan–Dec) -->
-        <div class="atelier-card p-6 space-y-4">
-          <div class="flex items-center justify-between pb-3 border-b border-atelier-border">
+        <!-- Annual Ledger Matrix (Hides Empty Months by Default) -->
+        <div class="sage-card p-5 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-sage-border">
             <div>
-              <h3 class="font-bold text-sm text-atelier-ink">Annual Ledger Matrix (<span id="matrixYearLabel">2026</span>)</h3>
-              <p class="text-xs text-atelier-muted">Click any month row to inspect its behavioral breakdown in Monthly Pulse</p>
+              <h3 class="font-semibold text-sm text-sage-ink">Annual Ledger Matrix (<span id="matrixYearLabel">2026</span>)</h3>
+              <p class="text-xs text-sage-muted">Click any logged month to inspect it in Monthly Pulse</p>
             </div>
+            <button onclick="toggleEmptyMonths()" id="toggleEmptyMonthsBtn" class="text-[11px] font-semibold px-3 py-1.5 rounded-lg bg-sage-bg border border-sage-border text-sage-muted hover:text-sage-ink hover:border-sage-ink transition-all">
+              Show empty months
+            </button>
           </div>
           <div class="overflow-x-auto custom-scrollbar">
             <table class="w-full text-left text-xs">
-              <thead class="border-b border-atelier-border text-[10px] uppercase tracking-wider text-atelier-muted">
+              <thead class="border-b border-sage-border text-[10px] uppercase tracking-wider text-sage-muted">
                 <tr>
                   <th class="py-2.5 pr-4">Month</th>
                   <th class="py-2.5 px-3 text-right">Inflow</th>
@@ -304,25 +310,25 @@
                   <th class="py-2.5 pl-3 text-right">Status</th>
                 </tr>
               </thead>
-              <tbody id="annualMatrixBody" class="divide-y divide-atelier-border/70 font-mono-code"></tbody>
+              <tbody id="annualMatrixBody" class="divide-y divide-sage-border/70 tabular"></tbody>
             </table>
           </div>
         </div>
 
-        <!-- Full-Year Maslow Structural Cost Centers + Assets -->
+        <!-- Full-Year Maslow Structural Breakdown + Assets -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div class="lg:col-span-8 atelier-card p-6 space-y-4">
-            <div class="pb-3 border-b border-atelier-border">
-              <h3 class="font-bold text-sm text-atelier-ink">Full-Year Maslow Structural Breakdown</h3>
-              <p class="text-xs text-atelier-muted">Cumulative weight across all logged months in the selected year</p>
+          <div class="lg:col-span-8 sage-card p-5 space-y-4">
+            <div class="pb-3 border-b border-sage-border">
+              <h3 class="font-semibold text-sm text-sage-ink">Full-Year Maslow Structural Breakdown</h3>
+              <p class="text-xs text-sage-muted">Cumulative totals across logged months</p>
             </div>
             <div id="annualMaslowGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
           </div>
 
-          <div class="lg:col-span-4 atelier-card p-6 space-y-4">
-            <div class="flex items-center justify-between pb-3 border-b border-atelier-border">
-              <h3 class="font-bold text-sm text-atelier-ink">Investment Assets</h3>
-              <button onclick="openAssetModal(null)" class="text-xs font-semibold text-atelier-copper hover:underline">+ Add</button>
+          <div class="lg:col-span-4 sage-card p-5 space-y-4">
+            <div class="flex items-center justify-between pb-3 border-b border-sage-border">
+              <h3 class="font-semibold text-sm text-sage-ink">Investment Assets</h3>
+              <button onclick="openAssetModal(null)" class="text-xs font-semibold text-sage-amber hover:underline">+ Add</button>
             </div>
             <div id="dashAssetsGrid" class="space-y-2.5 max-h-80 overflow-y-auto custom-scrollbar"></div>
           </div>
@@ -330,135 +336,135 @@
       </div>
 
       <!-- ========================================== -->
-      <!-- VIEW B: ◷ MONTHLY PULSE (BEHAVIORAL)       -->
+      <!-- VIEW B: MONTHLY PULSE (BEHAVIORAL)         -->
       <!-- ========================================== -->
       <div id="viewPulse" class="space-y-6 hidden">
-        <!-- Header & Month Selector -->
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-2 border-b border-atelier-border">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-3 border-b border-sage-border">
           <div>
-            <p class="text-[11px] uppercase tracking-[0.16em] text-atelier-sage font-semibold">Tactical & Behavioral Patterns</p>
-            <h2 class="font-serif text-4xl sm:text-5xl text-atelier-ink mt-1">Monthly Pulse</h2>
-            <p class="text-xs text-atelier-muted mt-1">Comparing this specific month against your YTD monthly average</p>
+            <p class="text-[11px] uppercase tracking-wider text-sage-emerald font-semibold">Tactical & Behavioral Patterns</p>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-sage-ink mt-0.5">Monthly Pulse</h2>
+            <p class="text-xs text-sage-muted mt-1">Compared against your active baseline (months with logged data only)</p>
           </div>
           <div class="flex items-center gap-2">
-            <input type="month" id="pulsePeriodPicker" onchange="onPulsePeriodChange()" class="bg-atelier-card border border-atelier-border rounded-xl px-4 py-2 text-sm font-bold font-mono-code text-atelier-ink focus:outline-none focus:ring-2 focus:ring-atelier-copper">
-            <button onclick="switchMainView('log')" class="px-3.5 py-2.5 bg-atelier-surface hover:bg-atelier-border/60 border border-atelier-border rounded-xl text-xs font-semibold text-atelier-ink transition-all">
+            <input type="month" id="pulsePeriodPicker" onchange="onPulsePeriodChange()" class="bg-sage-card border border-sage-border rounded-xl px-4 py-2 text-sm font-bold tabular text-sage-ink focus:outline-none focus:ring-2 focus:ring-sage-amber">
+            <button onclick="switchMainView('log')" class="px-3.5 py-2.5 bg-sage-card hover:border-sage-ink border border-sage-border rounded-xl text-xs font-semibold text-sage-ink transition-all">
               Edit Log →
             </button>
           </div>
         </div>
 
-        <!-- Pulse Variance KPI Cards -->
+        <!-- Pulse KPI Strip -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div class="atelier-card p-5 space-y-1.5">
-            <p class="text-[11px] uppercase tracking-wider text-atelier-muted font-semibold">Month Outflow vs Avg</p>
-            <div class="font-serif-kpi text-4xl text-atelier-ink" id="pulseOutflow">₹0</div>
-            <p class="text-[11px] font-mono-code font-semibold" id="pulseOutflowDelta">— vs YTD avg</p>
+          <div class="sage-card p-5 space-y-1">
+            <p class="text-[11px] uppercase tracking-wider text-sage-muted font-semibold">Month Outflow</p>
+            <div class="text-3xl font-bold tabular tracking-tight text-sage-ink" id="pulseOutflow">₹0</div>
+            <p class="text-[11px] tabular font-medium" id="pulseOutflowDelta">— vs baseline</p>
           </div>
 
-          <div class="atelier-card p-5 space-y-1.5">
-            <p class="text-[11px] uppercase tracking-wider text-atelier-muted font-semibold">MoM Spend Shift</p>
-            <div class="font-serif-kpi text-4xl text-atelier-ink" id="pulseMomShift">—</div>
-            <p class="text-[11px] font-mono-code text-atelier-muted" id="pulseMomMeta">vs prior month</p>
+          <div class="sage-card p-5 space-y-1">
+            <p class="text-[11px] uppercase tracking-wider text-sage-muted font-semibold">MoM Shift</p>
+            <div class="text-3xl font-bold tabular tracking-tight text-sage-ink" id="pulseMomShift">—</div>
+            <p class="text-[11px] tabular text-sage-muted" id="pulseMomMeta">vs prior month</p>
           </div>
 
-          <div class="atelier-card p-5 space-y-1.5">
-            <p class="text-[11px] uppercase tracking-wider text-atelier-muted font-semibold">Debt Pressure Ratio</p>
-            <div class="font-serif-kpi text-4xl text-atelier-copper" id="pulseDebtRatio">0%</div>
-            <p class="text-[11px] font-mono-code text-atelier-muted">EMIs as % of take-home</p>
+          <div class="sage-card p-5 space-y-1">
+            <p class="text-[11px] uppercase tracking-wider text-sage-muted font-semibold">Debt Pressure</p>
+            <div class="text-3xl font-bold tabular tracking-tight text-sage-terra" id="pulseDebtRatio">0%</div>
+            <p class="text-[11px] text-sage-muted">EMIs as % of inflow</p>
           </div>
 
-          <div class="atelier-card p-5 space-y-1.5 bg-atelier-sageLight/50 border-atelier-sage/20">
-            <p class="text-[11px] uppercase tracking-wider text-atelier-sage font-semibold">Month Surplus</p>
-            <div class="font-serif-kpi text-4xl text-atelier-sage" id="pulseSurplus">₹0</div>
-            <p class="text-[11px] font-mono-code text-atelier-sage/80" id="pulseSavingsRateTag">0% invested</p>
+          <div class="sage-card p-5 space-y-1 bg-sage-emeraldLight/50 border-sage-emerald/25">
+            <p class="text-[11px] uppercase tracking-wider text-sage-emerald font-semibold">Month Surplus</p>
+            <div class="text-3xl font-bold tabular tracking-tight text-sage-emerald" id="pulseSurplus">₹0</div>
+            <p class="text-[11px] tabular text-sage-emerald font-medium" id="pulseSavingsRateTag">0% invested</p>
           </div>
         </div>
 
-        <!-- Anomaly Alerts & Tactical Surplus Allocator -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div class="lg:col-span-7 atelier-card p-6 space-y-4">
-            <div class="pb-3 border-b border-atelier-border flex items-center justify-between">
+        <!-- Anomaly Watch + Balanced Tactical Surplus Allocator -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-7 sage-card p-5 space-y-3">
+            <div class="pb-3 border-b border-sage-border flex items-center justify-between gap-2">
               <div>
-                <h3 class="font-bold text-sm text-atelier-ink">Category Anomaly Watch</h3>
-                <p class="text-xs text-atelier-muted">Flags any sub-category spending &gt;20% above your YTD monthly average</p>
+                <h3 class="font-semibold text-sm text-sage-ink">Lifestyle Anomaly Watch</h3>
+                <p class="text-xs text-sage-muted">Flags variable categories &gt;20% above baseline (excludes fixed loans &amp; SIPs)</p>
               </div>
-              <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-atelier-surface text-atelier-muted border border-atelier-border">Threshold: +20%</span>
+              <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-sage-bg text-sage-muted border border-sage-border whitespace-nowrap">Trigger: +20%</span>
             </div>
-            <div id="pulseAnomaliesContainer" class="space-y-2.5"></div>
+            <div id="pulseAnomaliesContainer" class="space-y-2"></div>
           </div>
 
-          <div class="lg:col-span-5 atelier-card p-6 space-y-4 bg-atelier-ink text-white border-atelier-ink">
-            <div class="pb-3 border-b border-white/15">
-              <p class="text-[10px] uppercase tracking-[0.16em] text-amber-300 font-semibold">Tactical Surplus Allocator</p>
-              <h3 class="font-serif text-3xl mt-1">Debt Avalanche Plan</h3>
+          <div class="lg:col-span-5 sage-card p-5 space-y-3 border-l-4 border-l-sage-amber">
+            <div class="pb-3 border-b border-sage-border">
+              <p class="text-[10px] uppercase tracking-wider text-sage-amber font-bold">Tactical Surplus Allocator</p>
+              <h3 class="text-base font-bold text-sage-ink mt-0.5">Debt Avalanche Plan</h3>
             </div>
-            <div id="pulseAllocatorContent" class="space-y-3 text-xs text-white/80 leading-relaxed"></div>
+            <div id="pulseAllocatorContent" class="space-y-3 text-xs text-sage-muted leading-relaxed"></div>
           </div>
         </div>
 
-        <!-- Sub-Category Variance-to-Average Bars -->
-        <div class="atelier-card p-6 space-y-4">
-          <div class="pb-3 border-b border-atelier-border">
-            <h3 class="font-bold text-sm text-atelier-ink">Maslow Sub-Category: This Month vs. YTD Average</h3>
-            <p class="text-xs text-atelier-muted">Spot quiet lifestyle creep immediately against your baseline</p>
+        <!-- Compact Grouped Maslow Variance Breakdown -->
+        <div class="sage-card p-5 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-sage-border">
+            <div>
+              <h3 class="font-semibold text-sm text-sage-ink">Grouped Spend vs. Baseline Average</h3>
+              <p class="text-xs text-sage-muted">Compact comparison grouped by Maslow tier (hides ₹0 categories)</p>
+            </div>
+            <span class="text-[11px] text-sage-muted">Bar = This Month · Marker = Avg</span>
           </div>
           <div id="pulseVarianceBars" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
         </div>
       </div>
 
       <!-- ========================================== -->
-      <!-- VIEW C: ≡ MONTHLY LOG (OPERATIONAL)        -->
+      <!-- VIEW C: MONTHLY LOG (OPERATIONAL)          -->
       <!-- ========================================== -->
       <div id="viewLog" class="space-y-6 hidden">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-2 border-b border-atelier-border">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-3 border-b border-sage-border">
           <div>
-            <p class="text-[11px] uppercase tracking-[0.16em] text-atelier-muted font-semibold">Operational Workspace</p>
-            <h2 class="font-serif text-4xl sm:text-5xl text-atelier-ink mt-1">Monthly Log</h2>
+            <p class="text-[11px] uppercase tracking-wider text-sage-muted font-semibold">Operational Workspace</p>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-sage-ink mt-0.5">Monthly Log</h2>
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <input type="month" id="logPeriodPickerMonth" onchange="onLogPeriodChange()" class="bg-atelier-card text-atelier-ink border border-atelier-border rounded-xl px-3.5 py-2 text-xs font-bold font-mono-code focus:outline-none focus:ring-2 focus:ring-atelier-copper">
-            <button onclick="openInflowModal()" class="bg-atelier-card hover:border-atelier-ink border border-atelier-border text-atelier-ink text-xs font-semibold px-4 py-2 rounded-xl flex items-center gap-1.5 transition-all">
-              <i class="fa-solid fa-circle-plus text-atelier-sage"></i> Manage Inflow
+            <input type="month" id="logPeriodPickerMonth" onchange="onLogPeriodChange()" class="bg-sage-card text-sage-ink border border-sage-border rounded-xl px-3.5 py-2 text-xs font-bold tabular focus:outline-none focus:ring-2 focus:ring-sage-amber">
+            <button onclick="openInflowModal()" class="bg-sage-card hover:border-sage-ink border border-sage-border text-sage-ink text-xs font-semibold px-4 py-2 rounded-xl flex items-center gap-1.5 transition-all">
+              <i class="fa-solid fa-circle-plus text-sage-emerald"></i> Manage Inflow
             </button>
-            <button onclick="openExpenseModal(null)" class="bg-atelier-copper hover:bg-atelier-copperHover text-white text-xs font-semibold px-4 py-2 rounded-xl flex items-center gap-1.5 transition-all">
+            <button onclick="openExpenseModal(null)" class="bg-sage-ink hover:bg-neutral-800 text-white text-xs font-semibold px-4 py-2 rounded-xl flex items-center gap-1.5 transition-all">
               <i class="fa-solid fa-plus"></i> Add Outflow
             </button>
           </div>
         </div>
 
-        <!-- Period Summary Strip -->
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <div class="atelier-card p-5">
-            <p class="text-[11px] text-atelier-muted font-medium">Primary Salary Inflow</p>
-            <div class="text-2xl font-bold text-atelier-ink font-mono-code mt-1" id="logPrimaryInflowDisplay">₹0</div>
-            <p class="text-[10px] text-atelier-muted mt-0.5" id="logOtherInflowTag">+ ₹0 Other</p>
+          <div class="sage-card p-5">
+            <p class="text-[11px] text-sage-muted font-medium">Primary Salary Inflow</p>
+            <div class="text-2xl font-bold text-sage-ink tabular mt-1" id="logPrimaryInflowDisplay">₹0</div>
+            <p class="text-[10px] text-sage-muted mt-0.5" id="logOtherInflowTag">+ ₹0 Other</p>
           </div>
-          <div class="atelier-card p-5">
-            <p class="text-[11px] text-atelier-muted font-medium">Committed Outflow</p>
-            <div class="text-2xl font-bold text-atelier-ink font-mono-code mt-1" id="logTotalOutflowDisplay">₹0</div>
-            <p class="text-[10px] text-atelier-muted mt-0.5" id="logOutflowRatioTag">0% of inflow</p>
+          <div class="sage-card p-5">
+            <p class="text-[11px] text-sage-muted font-medium">Committed Outflow</p>
+            <div class="text-2xl font-bold text-sage-ink tabular mt-1" id="logTotalOutflowDisplay">₹0</div>
+            <p class="text-[10px] text-sage-muted mt-0.5" id="logOutflowRatioTag">0% of inflow</p>
           </div>
-          <div class="atelier-card p-5">
-            <p class="text-[11px] text-atelier-muted font-medium">Investments & SIPs</p>
-            <div class="text-2xl font-bold text-atelier-sage font-mono-code mt-1" id="logSavingsDisplay">₹0</div>
-            <p class="text-[10px] text-atelier-muted mt-0.5">Target: ≥ 20%</p>
+          <div class="sage-card p-5">
+            <p class="text-[11px] text-sage-muted font-medium">Investments & SIPs</p>
+            <div class="text-2xl font-bold text-sage-emerald tabular mt-1" id="logSavingsDisplay">₹0</div>
+            <p class="text-[10px] text-sage-muted mt-0.5">Target: ≥ 20%</p>
           </div>
-          <div class="atelier-card p-5">
-            <p class="text-[11px] text-atelier-muted font-medium">Net Monthly Surplus</p>
-            <div class="text-2xl font-bold font-mono-code mt-1" id="logSurplusDisplay">₹0</div>
-            <p class="text-[10px] text-atelier-muted mt-0.5">Cash buffer</p>
+          <div class="sage-card p-5">
+            <p class="text-[11px] text-sage-muted font-medium">Net Monthly Surplus</p>
+            <div class="text-2xl font-bold tabular mt-1" id="logSurplusDisplay">₹0</div>
+            <p class="text-[10px] text-sage-muted mt-0.5">Cash buffer</p>
           </div>
         </div>
 
-        <!-- Period Outflow Ledger -->
-        <div class="atelier-card p-6 space-y-4">
-          <div class="flex items-center justify-between pb-3 border-b border-atelier-border">
+        <div class="sage-card p-5 space-y-4">
+          <div class="flex items-center justify-between pb-3 border-b border-sage-border">
             <div>
-              <h3 class="text-sm font-bold text-atelier-ink">Period Outflow Ledger</h3>
-              <p class="text-xs text-atelier-muted">Click any item to edit amount, Maslow sub-category, interest rate, or principal balance</p>
+              <h3 class="text-sm font-semibold text-sage-ink">Period Outflow Ledger</h3>
+              <p class="text-xs text-sage-muted">Click any item to edit amount, sub-category, interest rate, or balance</p>
             </div>
-            <button onclick="openImportModal()" class="text-xs font-semibold text-atelier-sage hover:underline flex items-center gap-1.5 bg-atelier-sageLight px-3 py-1.5 rounded-lg border border-atelier-sage/20">
+            <button onclick="openImportModal()" class="text-xs font-semibold text-sage-emerald hover:underline flex items-center gap-1.5 bg-sage-emeraldLight px-3 py-1.5 rounded-lg border border-sage-emerald/20">
               <i class="fa-solid fa-file-excel"></i> Import HDFC / CSV
             </button>
           </div>
@@ -469,63 +475,59 @@
 
     <!-- FLOATING GROQ AI CHAT BUTTON -->
     <div class="fixed bottom-6 right-6 z-40">
-      <button onclick="toggleGroqChatDrawer()" class="flex items-center gap-2 bg-atelier-ink hover:bg-neutral-800 text-white font-semibold px-5 py-3 rounded-full shadow-lg transition-all transform hover:-translate-y-0.5">
-        <i class="fa-solid fa-wand-magic-sparkles text-atelier-copper"></i>
+      <button onclick="toggleGroqChatDrawer()" class="flex items-center gap-2 bg-sage-ink hover:bg-neutral-800 text-white font-semibold px-5 py-3 rounded-full shadow-lg transition-all transform hover:-translate-y-0.5">
+        <i class="fa-solid fa-wand-magic-sparkles text-sage-amber"></i>
         <span class="text-xs tracking-wide">Ask Advisor</span>
       </button>
     </div>
 
-    <!-- AI Chat Slide-over Drawer -->
-    <div id="groqChatDrawer" class="fixed inset-y-0 right-0 max-w-md w-full bg-atelier-card shadow-2xl z-50 transform translate-x-full transition-transform duration-300 ease-in-out border-l border-atelier-border flex flex-col">
-      <div class="p-4 border-b border-atelier-border bg-atelier-ink text-white flex items-center justify-between">
+    <!-- AI Chat Drawer -->
+    <div id="groqChatDrawer" class="fixed inset-y-0 right-0 max-w-md w-full bg-sage-card shadow-2xl z-50 transform translate-x-full transition-transform duration-300 ease-in-out border-l border-sage-border flex flex-col">
+      <div class="p-4 border-b border-sage-border bg-sage-ink text-white flex items-center justify-between">
         <div class="flex items-center gap-2.5">
-          <div class="w-8 h-8 rounded-lg bg-atelier-copper text-white flex items-center justify-center font-bold text-sm">
+          <div class="w-8 h-8 rounded-lg bg-sage-amber text-white flex items-center justify-center font-bold text-sm">
             <i class="fa-solid fa-robot"></i>
           </div>
           <div>
-            <h3 class="font-bold text-sm leading-tight flex items-center gap-1.5">
+            <h3 class="font-semibold text-sm leading-tight flex items-center gap-1.5">
               <span>WealthPilot AI</span>
-              <span id="activeModelBadge" class="text-[9px] bg-white/15 text-white px-1.5 py-0.5 rounded font-mono-code">GPT-OSS 120B</span>
+              <span id="activeModelBadge" class="text-[9px] bg-white/15 text-white px-1.5 py-0.5 rounded font-mono">GPT-OSS 120B</span>
             </h3>
-            <p class="text-[10px] text-white/70">Grounded in your live ledger</p>
+            <p class="text-[10px] text-white/70">Live ledger context active</p>
           </div>
         </div>
         <div class="flex items-center gap-1">
-          <button onclick="openGroqKeyModal()" title="Manage Groq Key" class="p-2 text-white/70 hover:text-white rounded-lg hover:bg-white/10 text-xs">
-            <i class="fa-solid fa-key"></i>
-          </button>
-          <button onclick="toggleGroqChatDrawer()" class="p-2 text-white/70 hover:text-white rounded-lg hover:bg-white/10 text-sm">
-            <i class="fa-solid fa-xmark"></i>
-          </button>
+          <button onclick="openGroqKeyModal()" title="Manage Groq Key" class="p-2 text-white/70 hover:text-white rounded-lg hover:bg-white/10 text-xs"><i class="fa-solid fa-key"></i></button>
+          <button onclick="toggleGroqChatDrawer()" class="p-2 text-white/70 hover:text-white rounded-lg hover:bg-white/10 text-sm"><i class="fa-solid fa-xmark"></i></button>
         </div>
       </div>
 
-      <div class="bg-atelier-bg px-4 py-2 border-b border-atelier-border flex items-center justify-between text-[11px] text-atelier-muted">
-        <span>Active Surplus: <strong id="chatSurplusBadge" class="text-atelier-sage font-mono-code">₹0</strong></span>
-        <button onclick="clearChatHistory()" class="text-[10px] text-atelier-muted hover:text-atelier-rose font-semibold">Clear</button>
+      <div class="bg-sage-bg px-4 py-2 border-b border-sage-border flex items-center justify-between text-[11px] text-sage-muted">
+        <span>Active Surplus: <strong id="chatSurplusBadge" class="text-sage-emerald tabular">₹0</strong></span>
+        <button onclick="clearChatHistory()" class="text-[10px] text-sage-muted hover:text-sage-terra font-semibold">Clear</button>
       </div>
 
       <div id="chatMessagesContainer" class="flex-1 p-4 overflow-y-auto custom-scrollbar space-y-3 text-xs">
         <div class="flex items-start gap-2.5">
-          <div class="w-7 h-7 rounded-full bg-atelier-surface text-atelier-ink border border-atelier-border flex items-center justify-center flex-shrink-0 mt-0.5">
+          <div class="w-7 h-7 rounded-full bg-sage-bg text-sage-ink border border-sage-border flex items-center justify-center flex-shrink-0 mt-0.5">
             <i class="fa-solid fa-user-tie text-[10px]"></i>
           </div>
-          <div class="bg-atelier-bg p-3 rounded-2xl rounded-tl-sm text-atelier-ink border border-atelier-border leading-relaxed max-w-[85%]">
-            <p class="font-bold">Hello!</p>
-            <p class="mt-1 text-atelier-muted">I have your live income, loans, investments, and monthly averages loaded. What should we optimize today?</p>
+          <div class="bg-sage-bg p-3 rounded-2xl rounded-tl-sm text-sage-ink border border-sage-border leading-relaxed max-w-[85%]">
+            <p class="font-semibold">Hello!</p>
+            <p class="mt-1 text-sage-muted">Your live ledger, loan APRs, and monthly baselines are loaded. What should we optimize today?</p>
           </div>
         </div>
       </div>
 
-      <div class="px-4 py-2 bg-atelier-bg border-t border-atelier-border flex items-center gap-1.5 overflow-x-auto custom-scrollbar whitespace-nowrap">
-        <button onclick="sendQuickPrompt('Which loan should I prepay first based on my interest rates?')" class="text-[11px] bg-atelier-card border border-atelier-border hover:border-atelier-copper text-atelier-ink px-2.5 py-1 rounded-full">Which loan to prepay?</button>
-        <button onclick="sendQuickPrompt('Can I afford a ₹30,000 discretionary spend this month?')" class="text-[11px] bg-atelier-card border border-atelier-border hover:border-atelier-copper text-atelier-ink px-2.5 py-1 rounded-full">Afford ₹30k spend?</button>
+      <div class="px-4 py-2 bg-sage-bg border-t border-sage-border flex items-center gap-1.5 overflow-x-auto custom-scrollbar whitespace-nowrap">
+        <button onclick="sendQuickPrompt('Which loan should I prepay first based on my interest rates?')" class="text-[11px] bg-sage-card border border-sage-border hover:border-sage-amber text-sage-ink px-2.5 py-1 rounded-full">Which loan to prepay?</button>
+        <button onclick="sendQuickPrompt('Can I afford a ₹30,000 discretionary spend this month?')" class="text-[11px] bg-sage-card border border-sage-border hover:border-sage-amber text-sage-ink px-2.5 py-1 rounded-full">Afford ₹30k spend?</button>
       </div>
 
-      <div class="p-3 border-t border-atelier-border bg-atelier-card">
+      <div class="p-3 border-t border-sage-border bg-sage-card">
         <form onsubmit="handleSendUserMessage(event)" class="flex items-center gap-2">
-          <input type="text" id="chatUserInput" placeholder="Ask about loans, SIPs, or spending..." class="flex-1 bg-atelier-bg border border-atelier-border rounded-xl px-3.5 py-2.5 text-xs text-atelier-ink focus:outline-none focus:ring-2 focus:ring-atelier-copper">
-          <button type="submit" id="chatSendBtn" class="bg-atelier-copper hover:bg-atelier-copperHover text-white font-bold rounded-xl w-9 h-9 flex items-center justify-center flex-shrink-0 transition-all">
+          <input type="text" id="chatUserInput" placeholder="Ask about loans, SIPs, or spending..." class="flex-1 bg-sage-bg border border-sage-border rounded-xl px-3.5 py-2.5 text-xs text-sage-ink focus:outline-none focus:ring-2 focus:ring-sage-amber">
+          <button type="submit" class="bg-sage-amber hover:bg-sage-amberHover text-white font-bold rounded-xl w-9 h-9 flex items-center justify-center flex-shrink-0 transition-all">
             <i class="fa-solid fa-paper-plane text-xs"></i>
           </button>
         </form>
@@ -533,89 +535,82 @@
     </div>
 
     <!-- Groq Key Modal -->
-    <div id="groqKeyModal" class="fixed inset-0 bg-atelier-ink/40 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
-      <div class="atelier-card shadow-xl max-w-md w-full p-6 space-y-4">
-        <div class="flex items-center justify-between pb-3 border-b border-atelier-border">
-          <h3 class="font-bold text-atelier-ink text-sm">Configure Groq API Key</h3>
-          <button onclick="closeGroqKeyModal()" class="text-atelier-muted hover:text-atelier-ink"><i class="fa-solid fa-xmark"></i></button>
+    <div id="groqKeyModal" class="fixed inset-0 bg-sage-ink/40 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+      <div class="sage-card shadow-xl max-w-md w-full p-6 space-y-4">
+        <div class="flex items-center justify-between pb-3 border-b border-sage-border">
+          <h3 class="font-semibold text-sage-ink text-sm">Configure Groq API Key</h3>
+          <button onclick="closeGroqKeyModal()" class="text-sage-muted hover:text-sage-ink"><i class="fa-solid fa-xmark"></i></button>
         </div>
-        <p class="text-xs text-atelier-muted leading-relaxed">
-          Get a free key from <a href="https://console.groq.com/keys" target="_blank" class="text-atelier-copper font-semibold underline">console.groq.com/keys</a>. Stored locally in your browser.
-        </p>
-        <input type="password" id="groqApiKeyInput" placeholder="gsk_..." class="w-full text-xs bg-atelier-bg border border-atelier-border rounded-lg px-3 py-2 text-atelier-ink font-mono-code">
-        <div class="flex justify-end gap-2 pt-2 border-t border-atelier-border">
-          <button onclick="closeGroqKeyModal()" class="px-4 py-2 rounded-lg text-xs font-semibold text-atelier-muted hover:bg-atelier-surface">Cancel</button>
-          <button onclick="saveGroqApiKey()" class="px-4 py-2 rounded-lg text-xs font-semibold bg-atelier-ink text-white">Save Key</button>
+        <p class="text-xs text-sage-muted">Get a free key from <a href="https://console.groq.com/keys" target="_blank" class="text-sage-amber font-semibold underline">console.groq.com/keys</a>.</p>
+        <input type="password" id="groqApiKeyInput" placeholder="gsk_..." class="w-full text-xs bg-sage-bg border border-sage-border rounded-lg px-3 py-2 text-sage-ink">
+        <div class="flex justify-end gap-2 pt-2 border-t border-sage-border">
+          <button onclick="closeGroqKeyModal()" class="px-4 py-2 rounded-lg text-xs font-semibold text-sage-muted">Cancel</button>
+          <button onclick="saveGroqApiKey()" class="px-4 py-2 rounded-lg text-xs font-semibold bg-sage-ink text-white">Save Key</button>
         </div>
       </div>
     </div>
 
-    <!-- CSV / EXCEL / HDFC STATEMENT IMPORT MODAL -->
-    <div id="importModal" class="fixed inset-0 bg-atelier-ink/40 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
-      <div class="atelier-card shadow-xl max-w-5xl w-full p-6 space-y-5 max-h-[90vh] overflow-y-auto custom-scrollbar">
-        <div class="flex items-center justify-between pb-3 border-b border-atelier-border">
+    <!-- HDFC / CSV Import Modal -->
+    <div id="importModal" class="fixed inset-0 bg-sage-ink/40 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+      <div class="sage-card shadow-xl max-w-5xl w-full p-6 space-y-5 max-h-[90vh] overflow-y-auto custom-scrollbar">
+        <div class="flex items-center justify-between pb-3 border-b border-sage-border">
           <div>
-            <h3 class="font-bold text-atelier-ink text-base">Bank Statement / CSV Import Staging</h3>
-            <p class="text-xs text-atelier-muted mt-0.5">HDFC-compatible parser • Clean UPI merchant names • Review & override before committing</p>
+            <h3 class="font-semibold text-sage-ink text-base">Bank Statement / CSV Import Staging</h3>
+            <p class="text-xs text-sage-muted mt-0.5">HDFC-compatible parser • Review & override before committing</p>
           </div>
-          <button onclick="closeImportModal()" class="text-atelier-muted hover:text-atelier-ink"><i class="fa-solid fa-xmark text-lg"></i></button>
+          <button onclick="closeImportModal()" class="text-sage-muted hover:text-sage-ink"><i class="fa-solid fa-xmark text-lg"></i></button>
         </div>
 
-        <div class="border-2 border-dashed border-atelier-border rounded-xl p-6 text-center hover:border-atelier-copper transition-all bg-atelier-bg cursor-pointer" onclick="document.getElementById('excelFileInput').click()">
-          <i class="fa-solid fa-cloud-arrow-up text-2xl text-atelier-copper mb-2"></i>
-          <p class="text-xs font-bold text-atelier-ink">Click to upload statement (.xls, .xlsx, .csv)</p>
-          <p class="text-[11px] text-atelier-muted mt-1">Auto-skips bank header blocks & footer summaries</p>
+        <div class="border-2 border-dashed border-sage-border rounded-xl p-6 text-center hover:border-sage-amber transition-all bg-sage-bg cursor-pointer" onclick="document.getElementById('excelFileInput').click()">
+          <i class="fa-solid fa-cloud-arrow-up text-2xl text-sage-amber mb-2"></i>
+          <p class="text-xs font-semibold text-sage-ink">Click to upload statement (.xls, .xlsx, .csv)</p>
           <input type="file" id="excelFileInput" accept=".csv, .xlsx, .xls" class="hidden" onchange="handleExcelFileUpload(event)">
         </div>
 
         <div id="stagingTableArea" class="hidden space-y-3">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-atelier-ink" id="stagedCountTag">0 Transactions Parsed</span>
-            <button onclick="autoCategorizeStagedRows()" class="text-xs font-semibold text-atelier-copper hover:underline">Re-Run Smart Categorizer</button>
+            <span class="text-xs font-semibold text-sage-ink" id="stagedCountTag">0 Transactions Parsed</span>
+            <button onclick="autoCategorizeStagedRows()" class="text-xs font-semibold text-sage-amber hover:underline">Re-Run Smart Categorizer</button>
           </div>
-          <div class="max-h-72 overflow-y-auto custom-scrollbar border border-atelier-border rounded-xl">
+          <div class="max-h-72 overflow-y-auto custom-scrollbar border border-sage-border rounded-xl">
             <table class="w-full text-left text-xs">
-              <thead class="bg-atelier-surface text-atelier-muted border-b border-atelier-border sticky top-0 font-semibold">
+              <thead class="bg-sage-bg text-sage-muted border-b border-sage-border sticky top-0 font-semibold">
                 <tr>
                   <th class="p-2.5">Description</th>
                   <th class="p-2.5">Amount</th>
-                  <th class="p-2.5">Flow Type</th>
-                  <th class="p-2.5">Main Category</th>
+                  <th class="p-2.5">Flow</th>
+                  <th class="p-2.5">Category</th>
                   <th class="p-2.5">Sub-Category</th>
                   <th class="p-2.5 text-center">Remove</th>
                 </tr>
               </thead>
-              <tbody id="stagingTableBody" class="divide-y divide-atelier-border"></tbody>
+              <tbody id="stagingTableBody" class="divide-y divide-sage-border"></tbody>
             </table>
           </div>
         </div>
 
-        <div class="flex items-center justify-between pt-3 border-t border-atelier-border">
-          <span class="text-[11px] text-atelier-muted">Merging into period <strong id="importTargetPeriodTag" class="text-atelier-copper font-mono-code">2026-10</strong></span>
+        <div class="flex items-center justify-between pt-3 border-t border-sage-border">
+          <span class="text-[11px] text-sage-muted">Target period: <strong id="importTargetPeriodTag" class="text-sage-amber tabular">2026-10</strong></span>
           <div class="flex gap-2">
-            <button onclick="closeImportModal()" class="px-4 py-2 rounded-lg text-xs font-semibold text-atelier-muted hover:bg-atelier-surface">Cancel</button>
-            <button id="commitImportBtn" onclick="commitStagedTransactions()" disabled class="px-5 py-2 rounded-lg text-xs font-semibold bg-atelier-sage text-white disabled:opacity-40">Commit To Log</button>
+            <button onclick="closeImportModal()" class="px-4 py-2 rounded-lg text-xs font-semibold text-sage-muted">Cancel</button>
+            <button id="commitImportBtn" onclick="commitStagedTransactions()" disabled class="px-5 py-2 rounded-lg text-xs font-semibold bg-sage-emerald text-white disabled:opacity-40">Commit To Log</button>
           </div>
         </div>
       </div>
     </div>
 
     <!-- Asset Modal -->
-    <div id="assetModal" class="fixed inset-0 bg-atelier-ink/40 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
-      <div class="atelier-card shadow-xl max-w-md w-full p-6 space-y-4">
-        <div class="flex items-center justify-between pb-3 border-b border-atelier-border">
-          <h3 class="font-bold text-atelier-ink text-sm" id="assetModalTitle">Add Investment Asset</h3>
-          <button onclick="closeAssetModal()" class="text-atelier-muted hover:text-atelier-ink"><i class="fa-solid fa-xmark"></i></button>
+    <div id="assetModal" class="fixed inset-0 bg-sage-ink/40 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+      <div class="sage-card shadow-xl max-w-md w-full p-6 space-y-4">
+        <div class="flex items-center justify-between pb-3 border-b border-sage-border">
+          <h3 class="font-semibold text-sage-ink text-sm" id="assetModalTitle">Add Investment Asset</h3>
+          <button onclick="closeAssetModal()" class="text-sage-muted hover:text-sage-ink"><i class="fa-solid fa-xmark"></i></button>
         </div>
         <input type="hidden" id="editAssetId">
         <div class="space-y-3 text-xs">
-          <div>
-            <label class="block font-semibold text-atelier-ink mb-1">Asset Name</label>
-            <input type="text" id="editAssetName" placeholder="e.g. Nifty 50 Index Fund" class="w-full bg-atelier-bg border border-atelier-border rounded-lg px-3 py-2 text-sm text-atelier-ink">
-          </div>
-          <div>
-            <label class="block font-semibold text-atelier-ink mb-1">Asset Class</label>
-            <select id="editAssetClass" class="w-full bg-atelier-bg border border-atelier-border rounded-lg px-3 py-2 text-xs text-atelier-ink">
+          <div><label class="block font-semibold mb-1">Asset Name</label><input type="text" id="editAssetName" class="w-full bg-sage-bg border border-sage-border rounded-lg px-3 py-2 text-sm"></div>
+          <div><label class="block font-semibold mb-1">Asset Class</label>
+            <select id="editAssetClass" class="w-full bg-sage-bg border border-sage-border rounded-lg px-3 py-2 text-xs">
               <option value="equity">Equity Mutual Funds & Stocks</option>
               <option value="provident">EPF / PPF / NPS</option>
               <option value="liquid">Liquid Cash & Fixed Deposits</option>
@@ -624,154 +619,113 @@
               <option value="other">Other</option>
             </select>
           </div>
-          <div>
-            <label class="block font-semibold text-atelier-ink mb-1">Current Valuation</label>
-            <input type="number" id="editAssetValuation" step="any" class="w-full bg-atelier-bg border border-atelier-border rounded-lg px-3 py-2 text-sm font-bold text-atelier-sage font-mono-code">
-          </div>
-          <div>
-            <label class="block font-semibold text-atelier-ink mb-1">Expected Return % p.a.</label>
-            <input type="number" id="editAssetReturnRate" step="0.5" class="w-full bg-atelier-bg border border-atelier-border rounded-lg px-3 py-1.5 text-xs text-atelier-ink">
-          </div>
+          <div><label class="block font-semibold mb-1">Current Valuation</label><input type="number" id="editAssetValuation" step="any" class="w-full bg-sage-bg border border-sage-border rounded-lg px-3 py-2 text-sm font-bold text-sage-emerald tabular"></div>
+          <div><label class="block font-semibold mb-1">Expected Return % p.a.</label><input type="number" id="editAssetReturnRate" step="0.5" class="w-full bg-sage-bg border border-sage-border rounded-lg px-3 py-1.5 text-xs"></div>
         </div>
-        <div class="flex items-center justify-between pt-3 border-t border-atelier-border">
-          <button id="deleteAssetBtn" onclick="deleteActiveAssetItem()" class="text-xs font-semibold text-atelier-rose">Delete</button>
+        <div class="flex items-center justify-between pt-3 border-t border-sage-border">
+          <button id="deleteAssetBtn" onclick="deleteActiveAssetItem()" class="text-xs font-semibold text-sage-terra">Delete</button>
           <div class="flex gap-2">
-            <button onclick="closeAssetModal()" class="px-4 py-2 rounded-lg text-xs font-semibold text-atelier-muted hover:bg-atelier-surface">Cancel</button>
-            <button onclick="saveAssetModal()" class="px-4 py-2 rounded-lg text-xs font-semibold bg-atelier-ink text-white">Save Asset</button>
+            <button onclick="closeAssetModal()" class="px-4 py-2 rounded-lg text-xs font-semibold text-sage-muted">Cancel</button>
+            <button onclick="saveAssetModal()" class="px-4 py-2 rounded-lg text-xs font-semibold bg-sage-ink text-white">Save Asset</button>
           </div>
         </div>
       </div>
     </div>
 
     <!-- Inflow Modal -->
-    <div id="inflowModal" class="fixed inset-0 bg-atelier-ink/40 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
-      <div class="atelier-card shadow-xl max-w-md w-full p-6 space-y-4">
-        <div class="flex items-center justify-between pb-3 border-b border-atelier-border">
-          <div>
-            <h3 class="font-bold text-atelier-ink text-sm">Manage Inflow</h3>
-            <p class="text-[11px] text-atelier-muted" id="inflowModalPeriodSubtitle"></p>
-          </div>
-          <button onclick="closeInflowModal()" class="text-atelier-muted hover:text-atelier-ink"><i class="fa-solid fa-xmark"></i></button>
+    <div id="inflowModal" class="fixed inset-0 bg-sage-ink/40 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+      <div class="sage-card shadow-xl max-w-md w-full p-6 space-y-4">
+        <div class="flex items-center justify-between pb-3 border-b border-sage-border">
+          <div><h3 class="font-semibold text-sage-ink text-sm">Manage Inflow</h3><p class="text-[11px] text-sage-muted" id="inflowModalPeriodSubtitle"></p></div>
+          <button onclick="closeInflowModal()" class="text-sage-muted hover:text-sage-ink"><i class="fa-solid fa-xmark"></i></button>
         </div>
         <div class="space-y-4 text-xs">
-          <div>
-            <label class="block font-semibold text-atelier-ink mb-1">Primary Salary Net Received</label>
-            <input type="number" id="inputPrimaryIncome" step="any" class="w-full bg-atelier-bg border border-atelier-border rounded-lg px-3 py-2 text-sm font-bold text-atelier-sage font-mono-code">
-          </div>
-          <div class="border-t border-atelier-border pt-3">
-            <div class="flex items-center justify-between mb-2">
-              <label class="font-semibold text-atelier-ink">Other Income Sources</label>
-              <button onclick="addOtherInflowRow('', 0)" class="text-xs font-semibold text-atelier-copper">+ Add Source</button>
-            </div>
+          <div><label class="block font-semibold mb-1">Primary Salary Net Received</label><input type="number" id="inputPrimaryIncome" step="any" class="w-full bg-sage-bg border border-sage-border rounded-lg px-3 py-2 text-sm font-bold text-sage-emerald tabular"></div>
+          <div class="border-t border-sage-border pt-3">
+            <div class="flex justify-between mb-2"><label class="font-semibold">Other Income Sources</label><button onclick="addOtherInflowRow('',0)" class="text-xs font-semibold text-sage-amber">+ Add Source</button></div>
             <div id="otherInflowsContainer" class="space-y-2 max-h-48 overflow-y-auto custom-scrollbar"></div>
           </div>
         </div>
-        <div class="flex justify-end gap-2 pt-3 border-t border-atelier-border">
-          <button onclick="closeInflowModal()" class="px-4 py-2 rounded-lg text-xs font-semibold text-atelier-muted hover:bg-atelier-surface">Cancel</button>
-          <button onclick="saveInflowModal()" class="px-4 py-2 rounded-lg text-xs font-semibold bg-atelier-ink text-white">Apply Inflow</button>
+        <div class="flex justify-end gap-2 pt-3 border-t border-sage-border">
+          <button onclick="closeInflowModal()" class="px-4 py-2 rounded-lg text-xs font-semibold text-sage-muted">Cancel</button>
+          <button onclick="saveInflowModal()" class="px-4 py-2 rounded-lg text-xs font-semibold bg-sage-ink text-white">Apply Inflow</button>
         </div>
       </div>
     </div>
 
-    <!-- Expense Modal (Cascading 2-Tier Sub-Categories) -->
-    <div id="expenseModal" class="fixed inset-0 bg-atelier-ink/40 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
-      <div class="atelier-card shadow-xl max-w-md w-full p-6 space-y-4">
-        <div class="flex items-center justify-between pb-3 border-b border-atelier-border">
-          <h3 class="font-bold text-atelier-ink text-sm" id="expenseModalTitle">Edit Outflow Item</h3>
-          <button onclick="closeExpenseModal()" class="text-atelier-muted hover:text-atelier-ink"><i class="fa-solid fa-xmark"></i></button>
+    <!-- Expense Modal -->
+    <div id="expenseModal" class="fixed inset-0 bg-sage-ink/40 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+      <div class="sage-card shadow-xl max-w-md w-full p-6 space-y-4">
+        <div class="flex items-center justify-between pb-3 border-b border-sage-border">
+          <h3 class="font-semibold text-sage-ink text-sm" id="expenseModalTitle">Edit Outflow Item</h3>
+          <button onclick="closeExpenseModal()" class="text-sage-muted hover:text-sage-ink"><i class="fa-solid fa-xmark"></i></button>
         </div>
         <input type="hidden" id="editItemId">
         <div class="space-y-3 text-xs">
-          <div>
-            <label class="block font-semibold text-atelier-ink mb-1">Description / Name</label>
-            <input type="text" id="editItemName" placeholder="e.g. Housing Loan, Swiggy" class="w-full bg-atelier-bg border border-atelier-border rounded-lg px-3 py-2 text-sm text-atelier-ink">
-          </div>
-          <div>
-            <label class="block font-semibold text-atelier-ink mb-1">1. Main Category (50/30/20 Bucket)</label>
-            <select id="editItemCategory" onchange="onMainCategoryChange()" class="w-full bg-atelier-bg border border-atelier-border rounded-lg px-3 py-2 text-xs text-atelier-ink">
-              <option value="loans">Mortgages & Loans (Needs / Debt)</option>
-              <option value="savings">Savings & Investments (Assets / SIPs)</option>
-              <option value="home">Cost for Home & Living (Needs)</option>
-              <option value="entertainment">Entertainment & Wants (Lifestyle)</option>
+          <div><label class="block font-semibold mb-1">Description / Name</label><input type="text" id="editItemName" class="w-full bg-sage-bg border border-sage-border rounded-lg px-3 py-2 text-sm"></div>
+          <div><label class="block font-semibold mb-1">1. Main Category</label>
+            <select id="editItemCategory" onchange="onMainCategoryChange()" class="w-full bg-sage-bg border border-sage-border rounded-lg px-3 py-2 text-xs">
+              <option value="loans">Mortgages & Loans</option>
+              <option value="savings">Savings & Investments</option>
+              <option value="home">Cost for Home & Living</option>
+              <option value="entertainment">Entertainment & Wants</option>
             </select>
           </div>
-          <div>
-            <label class="block font-semibold text-atelier-copper mb-1">2. Smart Sub-Category (Maslow)</label>
-            <select id="editItemSubCategory" class="w-full bg-atelier-bg border border-atelier-border rounded-lg px-3 py-2 text-xs font-semibold text-atelier-ink"></select>
+          <div><label class="block font-semibold text-sage-amber mb-1">2. Smart Sub-Category</label><select id="editItemSubCategory" class="w-full bg-sage-bg border border-sage-border rounded-lg px-3 py-2 text-xs font-semibold"></select></div>
+          <div><label class="block font-semibold mb-1">Amount</label><input type="number" id="editItemAmount" step="any" class="w-full bg-sage-bg border border-sage-border rounded-lg px-3 py-2 text-sm font-bold tabular"></div>
+          <div id="loanSpecificFields" class="p-3 bg-sage-terraLight/60 border border-sage-terra/20 rounded-xl space-y-2">
+            <div><label class="block font-semibold text-sage-terra mb-1">Interest Rate % p.a.</label><input type="number" id="editItemInterest" step="0.1" class="w-full bg-white border border-sage-border rounded-lg px-3 py-1.5 text-xs"></div>
+            <div><label class="block font-semibold text-sage-terra mb-1">Outstanding Principal Balance</label><input type="number" id="editItemLoanBalance" step="any" class="w-full bg-white border border-sage-border rounded-lg px-3 py-1.5 text-xs tabular"></div>
           </div>
-          <div>
-            <label class="block font-semibold text-atelier-ink mb-1">Amount</label>
-            <input type="number" id="editItemAmount" step="any" class="w-full bg-atelier-bg border border-atelier-border rounded-lg px-3 py-2 text-sm font-bold text-atelier-ink font-mono-code">
-          </div>
-          <div id="loanSpecificFields" class="p-3 bg-atelier-roseLight/60 border border-atelier-rose/20 rounded-xl space-y-2">
-            <div>
-              <label class="block font-semibold text-atelier-rose mb-1">Interest Rate % p.a.</label>
-              <input type="number" id="editItemInterest" step="0.1" class="w-full bg-white border border-atelier-border rounded-lg px-3 py-1.5 text-xs text-atelier-ink">
-            </div>
-            <div>
-              <label class="block font-semibold text-atelier-rose mb-1">Outstanding Principal Balance</label>
-              <input type="number" id="editItemLoanBalance" step="any" class="w-full bg-white border border-atelier-border rounded-lg px-3 py-1.5 text-xs text-atelier-ink font-mono-code">
-            </div>
-          </div>
-          <div id="savingsSpecificFields" class="p-3 bg-atelier-sageLight/60 border border-atelier-sage/20 rounded-xl space-y-2 hidden">
-            <div>
-              <label class="block font-semibold text-atelier-sage mb-1">Accumulated Asset Value</label>
-              <input type="number" id="editItemPortfolioVal" step="any" class="w-full bg-white border border-atelier-border rounded-lg px-3 py-1.5 text-xs text-atelier-ink font-mono-code">
-            </div>
+          <div id="savingsSpecificFields" class="p-3 bg-sage-emeraldLight/60 border border-sage-emerald/20 rounded-xl space-y-2 hidden">
+            <div><label class="block font-semibold text-sage-emerald mb-1">Accumulated Asset Value</label><input type="number" id="editItemPortfolioVal" step="any" class="w-full bg-white border border-sage-border rounded-lg px-3 py-1.5 text-xs tabular"></div>
           </div>
         </div>
-        <div class="flex items-center justify-between pt-3 border-t border-atelier-border">
-          <button id="deleteExpenseBtn" onclick="deleteActiveExpenseItem()" class="text-xs font-semibold text-atelier-rose">Delete</button>
+        <div class="flex items-center justify-between pt-3 border-t border-sage-border">
+          <button id="deleteExpenseBtn" onclick="deleteActiveExpenseItem()" class="text-xs font-semibold text-sage-terra">Delete</button>
           <div class="flex gap-2">
-            <button onclick="closeExpenseModal()" class="px-4 py-2 rounded-lg text-xs font-semibold text-atelier-muted hover:bg-atelier-surface">Cancel</button>
-            <button onclick="saveExpenseModal()" class="px-4 py-2 rounded-lg text-xs font-semibold bg-atelier-copper text-white">Save Changes</button>
+            <button onclick="closeExpenseModal()" class="px-4 py-2 rounded-lg text-xs font-semibold text-sage-muted">Cancel</button>
+            <button onclick="saveExpenseModal()" class="px-4 py-2 rounded-lg text-xs font-semibold bg-sage-ink text-white">Save</button>
           </div>
         </div>
       </div>
     </div>
 
     <!-- Profile Modal -->
-    <div id="profileModal" class="fixed inset-0 bg-atelier-ink/40 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
-      <div class="atelier-card shadow-xl max-w-md w-full p-6 space-y-5">
-        <div class="flex items-center justify-between pb-3 border-b border-atelier-border">
-          <h3 class="font-bold text-atelier-ink text-sm">Profile & Settings</h3>
-          <button onclick="closeProfileModal()" class="text-atelier-muted hover:text-atelier-ink"><i class="fa-solid fa-xmark"></i></button>
+    <div id="profileModal" class="fixed inset-0 bg-sage-ink/40 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+      <div class="sage-card shadow-xl max-w-md w-full p-6 space-y-5">
+        <div class="flex items-center justify-between pb-3 border-b border-sage-border">
+          <h3 class="font-semibold text-sage-ink text-sm">Profile & Settings</h3>
+          <button onclick="closeProfileModal()" class="text-sage-muted hover:text-sage-ink"><i class="fa-solid fa-xmark"></i></button>
         </div>
-        <div class="flex items-center gap-4 bg-atelier-bg p-4 rounded-xl border border-atelier-border">
-          <img id="profileAvatar" src="" class="w-12 h-12 rounded-full object-cover border border-atelier-border">
-          <div>
-            <h4 id="profileName" class="font-bold text-atelier-ink text-sm">User</h4>
-            <p id="profileEmail" class="text-xs text-atelier-muted"></p>
-          </div>
+        <div class="flex items-center gap-4 bg-sage-bg p-4 rounded-xl border border-sage-border">
+          <img id="profileAvatar" src="" class="w-12 h-12 rounded-full object-cover border border-sage-border">
+          <div><h4 id="profileName" class="font-semibold text-sage-ink text-sm">User</h4><p id="profileEmail" class="text-xs text-sage-muted"></p></div>
         </div>
-        <div class="flex items-center justify-between pt-3 border-t border-atelier-border">
-          <button onclick="handleSignOut()" class="text-xs font-semibold text-atelier-rose"><i class="fa-solid fa-arrow-right-from-bracket mr-1"></i> Sign Out</button>
-          <button onclick="closeProfileModal()" class="px-4 py-2 rounded-lg text-xs font-semibold bg-atelier-ink text-white">Done</button>
+        <div class="flex items-center justify-between pt-3 border-t border-sage-border">
+          <button onclick="handleSignOut()" class="text-xs font-semibold text-sage-terra"><i class="fa-solid fa-arrow-right-from-bracket mr-1"></i> Sign Out</button>
+          <button onclick="closeProfileModal()" class="px-4 py-2 rounded-lg text-xs font-semibold bg-sage-ink text-white">Done</button>
         </div>
       </div>
     </div>
 
     <!-- Advisor Questionnaire Modal -->
-    <div id="advisorModal" class="fixed inset-0 bg-atelier-ink/40 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
-      <div class="atelier-card shadow-xl max-w-lg w-full p-6 space-y-5 max-h-[90vh] overflow-y-auto custom-scrollbar">
-        <div class="flex items-center justify-between pb-3 border-b border-atelier-border">
-          <div>
-            <h3 class="font-bold text-atelier-ink text-base">Advisor Consultation</h3>
-            <p class="text-xs text-atelier-muted">Step <span id="currentStepIdx">1</span> of <span id="totalStepCount">5</span></p>
-          </div>
-          <button onclick="closeAdvisorModal()" class="text-atelier-muted hover:text-atelier-ink"><i class="fa-solid fa-xmark"></i></button>
+    <div id="advisorModal" class="fixed inset-0 bg-sage-ink/40 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+      <div class="sage-card shadow-xl max-w-lg w-full p-6 space-y-5">
+        <div class="flex items-center justify-between pb-3 border-b border-sage-border">
+          <div><h3 class="font-semibold text-sage-ink text-base">Advisor Consultation</h3><p class="text-xs text-sage-muted">Step <span id="currentStepIdx">1</span> of <span id="totalStepCount">3</span></p></div>
+          <button onclick="closeAdvisorModal()" class="text-sage-muted hover:text-sage-ink"><i class="fa-solid fa-xmark"></i></button>
         </div>
         <div id="questionContainer"></div>
-        <div class="flex items-center justify-between pt-3 border-t border-atelier-border">
-          <button id="prevBtn" onclick="prevQuestion()" class="px-4 py-2 rounded-lg text-xs font-semibold text-atelier-muted hover:bg-atelier-surface">Previous</button>
-          <button id="nextBtn" onclick="nextQuestion()" class="px-5 py-2 rounded-lg text-xs font-semibold bg-atelier-ink text-white">Save & Next</button>
+        <div class="flex items-center justify-between pt-3 border-t border-sage-border">
+          <button id="prevBtn" onclick="prevQuestion()" class="px-4 py-2 rounded-lg text-xs font-semibold text-sage-muted">Previous</button>
+          <button id="nextBtn" onclick="nextQuestion()" class="px-5 py-2 rounded-lg text-xs font-semibold bg-sage-ink text-white">Save & Next</button>
         </div>
       </div>
     </div>
   </div>
 
   <script>
-    // --- FIREBASE ---
     const firebaseConfig = {
       apiKey: "AIzaSyA95USzCZOhGgUOke4ok1tF8Fn-VVaL5QM",
       authDomain: "wealthpilot-app-2097.firebaseapp.com",
@@ -789,51 +743,51 @@
 
     let currentUser = null;
     let unsubscribeFirestore = null;
-    const STORAGE_KEY = "wealthpilot_v8_atelier";
-    const PREV_STORAGE_KEY = "wealthpilot_v7_cyber_emerald";
+    const STORAGE_KEY = "wealthpilot_v9_sage_mist";
+    const FALLBACK_KEYS = ["wealthpilot_v8_atelier", "wealthpilot_v7_cyber_emerald", "wealthpilot_v6_isolated_periods"];
     const GROQ_KEY_STORAGE = "wealthpilot_groq_key";
 
     const now = new Date();
-    const dynamicCurrentYear = String(now.getFullYear());
-    const dynamicCurrentMonthKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
-
-    let activeMainView = 'annual'; // 'annual' | 'pulse' | 'log'
-    let activeYear = dynamicCurrentYear;
-    let currentPeriodKey = dynamicCurrentMonthKey;
+    let activeMainView = 'annual';
+    let activeYear = String(now.getFullYear());
+    let currentPeriodKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+    let showEmptyMonthsInMatrix = false;
     let chatConversationHistory = [];
     let stagedParsedTransactions = [];
     let annualChartInstance = null;
 
     const MONTH_NAMES = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    // Variable lifestyle sub-categories eligible for Anomaly Watch (excludes fixed loans & SIPs)
+    const VARIABLE_ANOMALY_SUBS = new Set(['dining','movies','travel','apparel','hobbies','groceries','utilities','healthcare','commute']);
 
     const SUB_CATEGORY_MAP = {
       loans: [
-        { id: "home_loan", name: "🏠 Housing / Home Loan" },
-        { id: "personal_loan", name: "💳 Personal Loans" },
-        { id: "education_loan", name: "🎓 Education & Skill Loans" },
-        { id: "vehicle_loan", name: "🚗 Vehicle / Auto Loan" },
-        { id: "credit_card", name: "💳 Credit Card Debt" }
+        { id: "home_loan", name: "Housing / Home Loan" },
+        { id: "personal_loan", name: "Personal Loans" },
+        { id: "education_loan", name: "Education & Skill Loans" },
+        { id: "vehicle_loan", name: "Vehicle / Auto Loan" },
+        { id: "credit_card", name: "Credit Card Debt" }
       ],
       savings: [
-        { id: "equity_sip", name: "📈 Equity Mutual Funds & SIPs" },
-        { id: "retirement", name: "🛡️ Retirement & EPF/PPF/NPS" },
-        { id: "liquid_fd", name: "🏦 Emergency Cash & FDs" },
-        { id: "gold_sgb", name: "🪙 Gold & Sovereign Bonds" },
-        { id: "real_estate", name: "🏢 Real Estate Investments" }
+        { id: "equity_sip", name: "Equity Mutual Funds & SIPs" },
+        { id: "retirement", name: "Retirement & EPF/PPF/NPS" },
+        { id: "liquid_fd", name: "Emergency Cash & FDs" },
+        { id: "gold_sgb", name: "Gold & Sovereign Bonds" },
+        { id: "real_estate", name: "Real Estate Investments" }
       ],
       home: [
-        { id: "groceries", name: "🛒 Groceries & Provisions" },
-        { id: "utilities", name: "⚡ Utilities, Electricity & Internet" },
-        { id: "rent_maint", name: "🏠 Rent & Apartment Maintenance" },
-        { id: "healthcare", name: "🏥 Healthcare & Insurance" },
-        { id: "commute", name: "⛽ Daily Commute & Fuel" }
+        { id: "groceries", name: "Groceries & Provisions" },
+        { id: "utilities", name: "Utilities, Electricity & Internet" },
+        { id: "rent_maint", name: "Rent & Apartment Maintenance" },
+        { id: "healthcare", name: "Healthcare & Insurance" },
+        { id: "commute", name: "Daily Commute & Fuel" }
       ],
       entertainment: [
-        { id: "dining", name: "🍕 Dining Out & Food Delivery" },
-        { id: "movies", name: "🎬 Movies & OTT Subscriptions" },
-        { id: "travel", name: "✈️ Travel & Vacations" },
-        { id: "apparel", name: "🛍️ Apparel & Accessories" },
-        { id: "hobbies", name: "🎮 Hobbies & Electronics" }
+        { id: "dining", name: "Dining Out & Food Delivery" },
+        { id: "movies", name: "Movies & OTT Subscriptions" },
+        { id: "travel", name: "Travel & Vacations" },
+        { id: "apparel", name: "Apparel & Accessories" },
+        { id: "hobbies", name: "Hobbies & Electronics" }
       ]
     };
 
@@ -851,66 +805,16 @@
 
     const DEFAULT_STORE = {
       currency: "₹",
-      surveyAnswers: {
-        goalPriority: "Minimize Loans",
-        riskAppetite: "Moderate (Index/Flexicap)",
-        prepayPhilosophy: "Avalanche (Highest Interest First)",
-        entertainmentTolerance: "Cut by 20%",
-        otherGoalText: ""
-      },
+      surveyAnswers: { goalPriority: "Minimize Loans", riskAppetite: "Moderate (Index/Flexicap)", prepayPhilosophy: "Avalanche (Highest Interest First)" },
       assets: [
         { id: "a1", name: "Index & Active Mutual Funds", assetClass: "equity", valuation: 450000, returnRate: 12.0 },
         { id: "a2", name: "Emergency Bank Deposit / Cash", assetClass: "liquid", valuation: 56888, returnRate: 6.5 }
       ],
-      periods: {
-        monthly: {
-          "2026-09": {
-            periodKey: "2026-09", date: "2026-09-30", primaryIncome: 173000, otherInflows: [],
-            categories: [
-              { id: "loans", name: "Mortgages & Loans", type: "needs", icon: "fa-building-columns", items: [
-                { id: "l1", name: "Housing Loan", subCategory: "home_loan", amount: 45270, interestRate: 7.6, totalPrincipalOutstanding: 6946554 },
-                { id: "l2", name: "Personal Loan 1", subCategory: "personal_loan", amount: 12950, interestRate: 23.87, totalPrincipalOutstanding: 393144 },
-                { id: "l3", name: "Personal Loan 2", subCategory: "personal_loan", amount: 11284, interestRate: 12.0, totalPrincipalOutstanding: 280000 },
-                { id: "l4", name: "Education Loan", subCategory: "education_loan", amount: 6681, interestRate: 8.5, totalPrincipalOutstanding: 190000 },
-                { id: "l5", name: "Personal Loan 3", subCategory: "personal_loan", amount: 3246.52, interestRate: 13.0, totalPrincipalOutstanding: 140000 }
-              ]},
-              { id: "savings", name: "Savings & Investments", type: "savings", icon: "fa-arrow-trend-up", items: [
-                { id: "s1", name: "Index & Mutual Funds SIP", subCategory: "equity_sip", amount: 30000, interestRate: 12.0, totalPortfolioValue: 450000 }
-              ]},
-              { id: "home", name: "Cost for Home & Living", type: "needs", icon: "fa-house", items: [
-                { id: "h1", name: "Home Maintenance & Provisions", subCategory: "groceries", amount: 4192.04, interestRate: 0 }
-              ]},
-              { id: "entertainment", name: "Entertainment & Wants", type: "wants", icon: "fa-ticket", items: [] }
-            ]
-          },
-          "2026-10": {
-            periodKey: "2026-10", date: "2026-10-31", primaryIncome: 173000, otherInflows: [],
-            categories: [
-              { id: "loans", name: "Mortgages & Loans", type: "needs", icon: "fa-building-columns", items: [
-                { id: "l1_oct", name: "Housing Loan", subCategory: "home_loan", amount: 45270, interestRate: 7.6, totalPrincipalOutstanding: 6946554 },
-                { id: "l2_oct", name: "Personal Loan 1", subCategory: "personal_loan", amount: 12950, interestRate: 23.87, totalPrincipalOutstanding: 393144 },
-                { id: "l3_oct", name: "Personal Loan 2", subCategory: "personal_loan", amount: 11284, interestRate: 12.0, totalPrincipalOutstanding: 280000 },
-                { id: "l4_oct", name: "Education Loan", subCategory: "education_loan", amount: 6681, interestRate: 8.5, totalPrincipalOutstanding: 190000 },
-                { id: "l5_oct", name: "Personal Loan 3", subCategory: "personal_loan", amount: 3246.52, interestRate: 13.0, totalPrincipalOutstanding: 140000 }
-              ]},
-              { id: "savings", name: "Savings & Investments", type: "savings", icon: "fa-arrow-trend-up", items: [
-                { id: "s1_oct", name: "Index & Mutual Funds SIP", subCategory: "equity_sip", amount: 30000, interestRate: 12.0, totalPortfolioValue: 450000 }
-              ]},
-              { id: "home", name: "Cost for Home & Living", type: "needs", icon: "fa-house", items: [
-                { id: "h1_oct", name: "Home Maintenance & Provisions", subCategory: "groceries", amount: 4192.04, interestRate: 0 }
-              ]},
-              { id: "entertainment", name: "Entertainment & Wants", type: "wants", icon: "fa-ticket", items: [
-                { id: "e1_oct", name: "Paneer Manchurian", subCategory: "dining", amount: 450, interestRate: 0 },
-                { id: "e2_oct", name: "Dorothy Movie", subCategory: "movies", amount: 350, interestRate: 0 }
-              ]}
-            ]
-          }
-        }
-      }
+      periods: { monthly: {} }
     };
 
     function loadStore() {
-      for (const k of [STORAGE_KEY, PREV_STORAGE_KEY, "wealthpilot_v6_isolated_periods"]) {
+      for (const k of [STORAGE_KEY, ...FALLBACK_KEYS]) {
         const s = localStorage.getItem(k);
         if (s) { try { return JSON.parse(s); } catch (e) {} }
       }
@@ -922,12 +826,10 @@
     // --- AUTH ---
     auth.onAuthStateChanged((user) => {
       currentUser = user;
-      const authScreen = document.getElementById("authScreen");
-      const appScreen = document.getElementById("appScreen");
+      document.getElementById("authScreen").classList.toggle("hidden", !!user);
+      document.getElementById("appScreen").classList.toggle("hidden", !user);
       if (user) {
-        authScreen.classList.add("hidden");
-        appScreen.classList.remove("hidden");
-        const photo = user.photoURL || `https://ui-avatars.com/api/?name=${encodeURIComponent(user.displayName || "User")}&background=111315&color=fff`;
+        const photo = user.photoURL || `https://ui-avatars.com/api/?name=${encodeURIComponent(user.displayName || "User")}&background=16241E&color=fff`;
         document.getElementById("navUserAvatar").src = photo;
         document.getElementById("navUserName").textContent = user.displayName ? user.displayName.split(' ')[0] : "Account";
         document.getElementById("profileAvatar").src = photo;
@@ -947,10 +849,8 @@
           }
           saveStore();
         }, () => { document.getElementById("syncStatus").textContent = "Offline"; });
-      } else {
-        authScreen.classList.remove("hidden");
-        appScreen.classList.add("hidden");
-        if (unsubscribeFirestore) unsubscribeFirestore();
+      } else if (unsubscribeFirestore) {
+        unsubscribeFirestore();
       }
     });
 
@@ -978,66 +878,48 @@
     }
 
     function formatMoney(amount) {
-      return `${appStore.currency}${Number(amount || 0).toLocaleString('en-IN', { minimumFractionDigits: 0, maximumFractionDigits: 0 })}`;
+      return `${appStore.currency}${Number(amount || 0).toLocaleString('en-IN', { maximumFractionDigits: 0 })}`;
     }
 
     // --- NAVIGATION ---
     function switchMainView(view) {
       activeMainView = view;
       ['annual', 'pulse', 'log'].forEach(v => {
-        document.getElementById(`view${v.charAt(0).toUpperCase() + v.slice(1)}`).classList.toggle('hidden', v !== view);
-        const dt = document.getElementById(`navTab${v.charAt(0).toUpperCase() + v.slice(1)}`);
-        const mt = document.getElementById(`mobTab${v.charAt(0).toUpperCase() + v.slice(1)}`);
-        if (v === view) {
-          dt.className = "px-4 py-1.5 rounded-lg text-xs font-semibold transition-all bg-atelier-ink text-white";
-          mt.className = "flex-1 py-2 rounded-lg text-[11px] font-semibold bg-atelier-ink text-white";
-        } else {
-          dt.className = "px-4 py-1.5 rounded-lg text-xs font-semibold transition-all text-atelier-muted hover:text-atelier-ink";
-          mt.className = "flex-1 py-2 rounded-lg text-[11px] font-semibold bg-atelier-surface text-atelier-muted";
-        }
+        const cap = v.charAt(0).toUpperCase() + v.slice(1);
+        document.getElementById(`view${cap}`).classList.toggle('hidden', v !== view);
+        document.getElementById(`navTab${cap}`).className = v === view
+          ? "px-4 py-1.5 rounded-lg text-xs font-semibold transition-all bg-sage-ink text-white"
+          : "px-4 py-1.5 rounded-lg text-xs font-semibold transition-all text-sage-muted hover:text-sage-ink";
+        document.getElementById(`mobTab${cap}`).className = v === view
+          ? "flex-1 py-2 rounded-lg text-[11px] font-semibold bg-sage-ink text-white"
+          : "flex-1 py-2 rounded-lg text-[11px] font-semibold bg-sage-bg text-sage-muted";
       });
       render();
     }
 
-    function onYearChange() {
-      activeYear = document.getElementById("annualYearSelector").value;
-      render();
+    function toggleEmptyMonths() {
+      showEmptyMonthsInMatrix = !showEmptyMonthsInMatrix;
+      document.getElementById("toggleEmptyMonthsBtn").textContent = showEmptyMonthsInMatrix ? "Hide empty months" : "Show empty months";
+      renderAnnualView();
     }
 
-    function onPulsePeriodChange() {
-      currentPeriodKey = document.getElementById("pulsePeriodPicker").value;
-      activeYear = currentPeriodKey.split('-')[0];
-      initPeriodIfMissing(currentPeriodKey);
-      render();
-    }
-
-    function onLogPeriodChange() {
-      currentPeriodKey = document.getElementById("logPeriodPickerMonth").value;
-      activeYear = currentPeriodKey.split('-')[0];
-      initPeriodIfMissing(currentPeriodKey);
-      render();
-    }
+    function onYearChange() { activeYear = document.getElementById("annualYearSelector").value; render(); }
+    function onPulsePeriodChange() { currentPeriodKey = document.getElementById("pulsePeriodPicker").value; activeYear = currentPeriodKey.split('-')[0]; initPeriodIfMissing(currentPeriodKey); render(); }
+    function onLogPeriodChange() { currentPeriodKey = document.getElementById("logPeriodPickerMonth").value; activeYear = currentPeriodKey.split('-')[0]; initPeriodIfMissing(currentPeriodKey); render(); }
 
     function initPeriodIfMissing(key) {
       if (!appStore.periods.monthly) appStore.periods.monthly = {};
       if (!appStore.periods.monthly[key]) {
-        appStore.periods.monthly[key] = {
-          periodKey: key, date: `${key}-28`, primaryIncome: 0, otherInflows: [], categories: createEmptyCategories()
-        };
+        appStore.periods.monthly[key] = { periodKey: key, date: `${key}-28`, primaryIncome: 0, otherInflows: [], categories: createEmptyCategories() };
       }
     }
-
-    function getActivePeriod(key = currentPeriodKey) {
-      initPeriodIfMissing(key);
-      return appStore.periods.monthly[key];
-    }
+    function getActivePeriod(key = currentPeriodKey) { initPeriodIfMissing(key); return appStore.periods.monthly[key]; }
 
     // --- CALCULATIONS ---
     function calculatePeriodTotals(period) {
       const primaryInflow = Number(period.primaryIncome || 0);
       const otherInflowTotal = (period.otherInflows || []).reduce((a, b) => a + Number(b.amount || 0), 0);
       const totalInflow = primaryInflow + otherInflowTotal;
-
       let totalOutflow = 0, totalSavings = 0, totalNeeds = 0, totalWants = 0, totalDebtBalance = 0, totalLoanEmi = 0;
       const subCatTotals = {};
 
@@ -1045,10 +927,7 @@
         (cat.items || []).forEach(it => {
           const amt = Number(it.amount || 0);
           totalOutflow += amt;
-          if (cat.id === 'loans') {
-            totalLoanEmi += amt;
-            totalDebtBalance += Number(it.totalPrincipalOutstanding || 0);
-          }
+          if (cat.id === 'loans') { totalLoanEmi += amt; totalDebtBalance += Number(it.totalPrincipalOutstanding || 0); }
           if (cat.type === 'savings') totalSavings += amt;
           if (cat.type === 'needs') totalNeeds += amt;
           if (cat.type === 'wants') totalWants += amt;
@@ -1069,36 +948,40 @@
       const allPeriods = appStore.periods.monthly || {};
       const yearKeys = Object.keys(allPeriods).filter(k => k.startsWith(`${year}-`)).sort();
       let ytdInflow = 0, ytdOutflow = 0, ytdSavings = 0, ytdNeeds = 0, ytdWants = 0;
-      const ytdSubCats = {};
+      const ytdSubCats = {}, subCatCounts = {};
       const monthRows = [];
       let peakSpend = { key: null, amt: 0 };
       let bestSave = { key: null, amt: -Infinity };
 
       yearKeys.forEach(k => {
         const t = calculatePeriodTotals(allPeriods[k]);
-        const hasActivity = t.totalInflow > 0 || t.totalOutflow > 0;
-        if (!hasActivity) return;
-        ytdInflow += t.totalInflow;
-        ytdOutflow += t.totalOutflow;
-        ytdSavings += t.totalSavings;
-        ytdNeeds += t.totalNeeds;
-        ytdWants += t.totalWants;
-        Object.entries(t.subCatTotals).forEach(([sub, val]) => { ytdSubCats[sub] = (ytdSubCats[sub] || 0) + val; });
+        if (t.totalInflow === 0 && t.totalOutflow === 0) return;
+        ytdInflow += t.totalInflow; ytdOutflow += t.totalOutflow; ytdSavings += t.totalSavings;
+        ytdNeeds += t.totalNeeds; ytdWants += t.totalWants;
+        Object.entries(t.subCatTotals).forEach(([sub, val]) => {
+          if (val > 0) {
+            ytdSubCats[sub] = (ytdSubCats[sub] || 0) + val;
+            subCatCounts[sub] = (subCatCounts[sub] || 0) + 1;
+          }
+        });
         if (t.totalOutflow > peakSpend.amt) peakSpend = { key: k, amt: t.totalOutflow };
         if (t.totalSavings + Math.max(0, t.surplus) > bestSave.amt) bestSave = { key: k, amt: t.totalSavings + Math.max(0, t.surplus) };
         monthRows.push({ key: k, totals: t });
       });
 
       const loggedCount = monthRows.length;
-      const avgInflow = loggedCount ? ytdInflow / loggedCount : 0;
-      const avgOutflow = loggedCount ? ytdOutflow / loggedCount : 0;
-      const avgSubCats = {};
-      Object.entries(ytdSubCats).forEach(([sub, val]) => { avgSubCats[sub] = loggedCount ? val / loggedCount : 0; });
+      // Compute active baseline per sub-category using ONLY months where that sub-category was logged
+      const activeAvgSubCats = {};
+      Object.entries(ytdSubCats).forEach(([sub, val]) => {
+        activeAvgSubCats[sub] = subCatCounts[sub] ? val / subCatCounts[sub] : 0;
+      });
 
       return {
         year, loggedCount, monthRows, ytdInflow, ytdOutflow, ytdSavings, ytdNeeds, ytdWants,
-        ytdSurplus: ytdInflow - ytdOutflow, avgInflow, avgOutflow, ytdSubCats, avgSubCats,
-        peakSpend, bestSave
+        ytdSurplus: ytdInflow - ytdOutflow,
+        avgInflow: loggedCount ? ytdInflow / loggedCount : 0,
+        avgOutflow: loggedCount ? ytdOutflow / loggedCount : 0,
+        ytdSubCats, subCatCounts, activeAvgSubCats, peakSpend, bestSave
       };
     }
 
@@ -1107,7 +990,6 @@
       document.getElementById("annualYearSelector").value = activeYear;
       document.getElementById("pulsePeriodPicker").value = currentPeriodKey;
       document.getElementById("logPeriodPickerMonth").value = currentPeriodKey;
-
       const latestPeriod = getActivePeriod(currentPeriodKey);
       const latestTotals = calculatePeriodTotals(latestPeriod);
       document.getElementById("chatSurplusBadge").textContent = formatMoney(latestTotals.surplus);
@@ -1123,9 +1005,8 @@
       const assetsVal = (appStore.assets || []).reduce((a, b) => a + Number(b.valuation || 0), 0);
       const latestRow = agg.monthRows[agg.monthRows.length - 1];
       const latestDebt = latestRow ? latestRow.totals.totalDebtBalance : 0;
-      const netWorth = assetsVal - latestDebt;
 
-      document.getElementById("annualNetWorth").textContent = formatMoney(netWorth);
+      document.getElementById("annualNetWorth").textContent = formatMoney(assetsVal - latestDebt);
       document.getElementById("annualNetWorthMeta").textContent = `${formatMoney(assetsVal)} − ${formatMoney(latestDebt)} debt`;
       document.getElementById("annualYtdInflow").textContent = formatMoney(agg.ytdInflow);
       document.getElementById("annualAvgInflow").textContent = `Avg ${formatMoney(agg.avgInflow)} / mo`;
@@ -1135,16 +1016,14 @@
       const savRate = agg.ytdInflow > 0 ? ((agg.ytdSavings / agg.ytdInflow) * 100).toFixed(1) : 0;
       document.getElementById("annualSavingsRate").textContent = `${savRate}%`;
       document.getElementById("annualYtdSurplus").textContent = `YTD Surplus: ${formatMoney(agg.ytdSurplus)}`;
-      document.getElementById("annualMonthsCount").textContent = `${agg.loggedCount} / 12 logged`;
+      document.getElementById("annualMonthsCount").textContent = `${agg.loggedCount} month${agg.loggedCount === 1 ? '' : 's'} logged`;
       document.getElementById("matrixYearLabel").textContent = activeYear;
 
-      // Seasonality
-      document.getElementById("peakSpendMonth").textContent = agg.peakSpend.key ? agg.peakSpend.key : "—";
+      document.getElementById("peakSpendMonth").textContent = agg.peakSpend.key || "—";
       document.getElementById("peakSpendAmt").textContent = formatMoney(agg.peakSpend.amt);
-      document.getElementById("bestSaveMonth").textContent = agg.bestSave.key ? agg.bestSave.key : "—";
+      document.getElementById("bestSaveMonth").textContent = agg.bestSave.key || "—";
       document.getElementById("bestSaveAmt").textContent = agg.bestSave.amt > -Infinity ? formatMoney(agg.bestSave.amt) : "₹0";
 
-      // Annual 50/30/20
       const needsPct = agg.ytdInflow > 0 ? ((agg.ytdNeeds / agg.ytdInflow) * 100).toFixed(1) : 0;
       const wantsPct = agg.ytdInflow > 0 ? ((agg.ytdWants / agg.ytdInflow) * 100).toFixed(1) : 0;
       document.getElementById("annNeedsPct").textContent = `${needsPct}%`;
@@ -1154,7 +1033,7 @@
       document.getElementById("annSavingsPct").textContent = `${savRate}%`;
       document.getElementById("annSavingsBar").style.width = `${Math.min(100, savRate)}%`;
 
-      // Annual Ledger Matrix (Jan–Dec)
+      // Annual Matrix (Only show logged months unless toggled)
       const tbody = document.getElementById("annualMatrixBody");
       tbody.innerHTML = "";
       const rowMap = {};
@@ -1163,76 +1042,74 @@
       for (let m = 0; m < 12; m++) {
         const key = `${activeYear}-${String(m + 1).padStart(2, '0')}`;
         const t = rowMap[key];
+        if (!t && !showEmptyMonthsInMatrix) continue;
         const tr = document.createElement("tr");
-        tr.className = t ? "hover:bg-atelier-bg cursor-pointer transition-colors" : "text-atelier-muted/50";
+        tr.className = t ? "hover:bg-sage-bg cursor-pointer transition-colors" : "text-sage-muted/50";
         if (t) tr.onclick = () => { currentPeriodKey = key; switchMainView('pulse'); };
         tr.innerHTML = `
-          <td class="py-2.5 pr-4 font-sans font-semibold ${t ? 'text-atelier-ink' : ''}">${MONTH_NAMES[m]} ${activeYear}</td>
+          <td class="py-2.5 pr-4 font-semibold ${t ? 'text-sage-ink' : ''}">${MONTH_NAMES[m]} ${activeYear}</td>
           <td class="py-2.5 px-3 text-right">${t ? formatMoney(t.totalInflow) : '—'}</td>
           <td class="py-2.5 px-3 text-right">${t ? formatMoney(t.totalOutflow) : '—'}</td>
-          <td class="py-2.5 px-3 text-right text-atelier-sage">${t ? formatMoney(t.totalSavings) : '—'}</td>
-          <td class="py-2.5 px-3 text-right font-semibold ${t ? (t.surplus < 0 ? 'text-atelier-rose' : 'text-atelier-ink') : ''}">${t ? formatMoney(t.surplus) : '—'}</td>
-          <td class="py-2.5 pl-3 text-right font-sans">
-            ${t ? '<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-atelier-sageLight text-atelier-sage">Logged</span>' : '<span class="text-[10px]">Empty</span>'}
-          </td>
-        `;
+          <td class="py-2.5 px-3 text-right text-sage-emerald font-medium">${t ? formatMoney(t.totalSavings) : '—'}</td>
+          <td class="py-2.5 px-3 text-right font-semibold ${t ? (t.surplus < 0 ? 'text-sage-terra' : 'text-sage-ink') : ''}">${t ? formatMoney(t.surplus) : '—'}</td>
+          <td class="py-2.5 pl-3 text-right">${t ? '<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-sage-emeraldLight text-sage-emerald">Logged</span>' : '<span class="text-[10px]">Empty</span>'}</td>`;
         tbody.appendChild(tr);
       }
 
-      // Annual 12-Month Chart
-      const ctx = document.getElementById("annualTrajectoryChart").getContext("2d");
-      const inflowArr = [], outflowArr = [], surplusArr = [];
-      for (let m = 0; m < 12; m++) {
-        const t = rowMap[`${activeYear}-${String(m + 1).padStart(2, '0')}`];
-        inflowArr.push(t ? t.totalInflow : null);
-        outflowArr.push(t ? t.totalOutflow : null);
-        surplusArr.push(t ? t.surplus : null);
+      if (!tbody.children.length) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-6 text-center text-sage-muted text-xs">No months logged for ${activeYear} yet.</td></tr>`;
       }
+
+      // Chart
+      const ctx = document.getElementById("annualTrajectoryChart").getContext("2d");
+      const labels = [], inflowArr = [], outflowArr = [], surplusArr = [];
+      agg.monthRows.forEach(r => {
+        const idx = parseInt(r.key.split('-')[1], 10) - 1;
+        labels.push(`${MONTH_NAMES[idx]} ${activeYear.slice(2)}`);
+        inflowArr.push(r.totals.totalInflow);
+        outflowArr.push(r.totals.totalOutflow);
+        surplusArr.push(r.totals.surplus);
+      });
       if (annualChartInstance) annualChartInstance.destroy();
       annualChartInstance = new Chart(ctx, {
         type: 'bar',
         data: {
-          labels: MONTH_NAMES,
+          labels,
           datasets: [
-            { label: 'Inflow', data: inflowArr, backgroundColor: '#2D6A4F', borderRadius: 4, barPercentage: 0.7 },
-            { label: 'Outflow', data: outflowArr, backgroundColor: '#C85A32', borderRadius: 4, barPercentage: 0.7 },
-            { label: 'Surplus', data: surplusArr, type: 'line', borderColor: '#111315', backgroundColor: '#111315', borderWidth: 2, tension: 0.3, pointRadius: 3, spanGaps: true }
+            { label: 'Inflow', data: inflowArr, backgroundColor: '#047857', borderRadius: 6, barPercentage: 0.65 },
+            { label: 'Outflow', data: outflowArr, backgroundColor: '#C2410C', borderRadius: 6, barPercentage: 0.65 },
+            { label: 'Surplus', data: surplusArr, type: 'line', borderColor: '#16241E', backgroundColor: '#16241E', borderWidth: 2, tension: 0.3, pointRadius: 4 }
           ]
         },
         options: {
           responsive: true, maintainAspectRatio: false,
-          plugins: { legend: { position: 'top', labels: { boxWidth: 10, font: { size: 10 }, color: '#64625D' } } },
+          plugins: { legend: { position: 'top', labels: { boxWidth: 10, font: { size: 11, family: 'Inter' }, color: '#52635B' } } },
           scales: {
-            y: { grid: { color: '#E6E4DD' }, ticks: { font: { size: 10 }, color: '#64625D' } },
-            x: { grid: { display: false }, ticks: { font: { size: 10 }, color: '#64625D' } }
+            y: { grid: { color: '#CED7D0' }, ticks: { font: { size: 10, family: 'Inter' }, color: '#52635B' } },
+            x: { grid: { display: false }, ticks: { font: { size: 11, family: 'Inter' }, color: '#16241E' } }
           }
         }
       });
 
-      // Full-Year Maslow Grid
+      // Maslow Structural Breakdown
       const grid = document.getElementById("annualMaslowGrid");
       grid.innerHTML = "";
-      const tierMeta = [
-        { key: 'loans', title: "Security & Mortgages", color: "text-atelier-rose" },
-        { key: 'savings', title: "Wealth & Compounding", color: "text-atelier-sage" },
-        { key: 'home', title: "Physiological Needs", color: "text-atelier-ink" },
-        { key: 'entertainment', title: "Lifestyle & Esteem", color: "text-atelier-copper" }
-      ];
-      tierMeta.forEach(tier => {
-        const list = SUB_CATEGORY_MAP[tier.key] || [];
-        let sum = 0;
-        const rows = list.map(s => {
-          const val = agg.ytdSubCats[s.id] || 0;
-          sum += val;
-          return `<div class="flex justify-between text-xs py-1 border-b border-atelier-border/50 last:border-0">
-            <span class="text-atelier-muted truncate max-w-[160px]">${s.name}</span>
-            <span class="font-mono-code font-semibold text-atelier-ink">${formatMoney(val)}</span>
-          </div>`;
-        }).join('');
-        grid.innerHTML += `<div class="atelier-subtle p-4 space-y-2">
-          <div class="flex justify-between items-center pb-1.5 border-b border-atelier-border">
+      [
+        { key: 'loans', title: "Mortgages & Loans", color: "text-sage-terra" },
+        { key: 'savings', title: "Savings & Investments", color: "text-sage-emerald" },
+        { key: 'home', title: "Home & Living", color: "text-sage-ink" },
+        { key: 'entertainment', title: "Entertainment & Wants", color: "text-sage-amber" }
+      ].forEach(tier => {
+        const list = (SUB_CATEGORY_MAP[tier.key] || []).filter(s => (agg.ytdSubCats[s.id] || 0) > 0);
+        const sum = list.reduce((a, s) => a + (agg.ytdSubCats[s.id] || 0), 0);
+        const rows = list.length ? list.map(s => `<div class="flex justify-between text-xs py-1 border-b border-sage-border/50 last:border-0">
+          <span class="text-sage-muted truncate max-w-[170px]">${s.name}</span>
+          <span class="tabular font-semibold text-sage-ink">${formatMoney(agg.ytdSubCats[s.id])}</span>
+        </div>`).join('') : `<p class="text-[11px] text-sage-muted py-1">No spend logged</p>`;
+        grid.innerHTML += `<div class="sage-subtle p-4 space-y-2">
+          <div class="flex justify-between items-center pb-1.5 border-b border-sage-border">
             <span class="text-xs font-bold ${tier.color}">${tier.title}</span>
-            <span class="text-xs font-mono-code font-bold text-atelier-ink">${formatMoney(sum)}</span>
+            <span class="text-xs tabular font-bold text-sage-ink">${formatMoney(sum)}</span>
           </div>${rows}</div>`;
       });
 
@@ -1241,33 +1118,31 @@
       assetsEl.innerHTML = "";
       (appStore.assets || []).forEach(a => {
         const d = document.createElement("div");
-        d.className = "p-3 atelier-subtle hover:border-atelier-ink cursor-pointer flex justify-between items-center transition-all";
+        d.className = "p-3 sage-subtle hover:border-sage-ink cursor-pointer flex justify-between items-center transition-all";
         d.onclick = () => openAssetModal(a.id);
-        d.innerHTML = `<div><p class="font-bold text-xs text-atelier-ink">${a.name}</p><p class="text-[10px] text-atelier-muted capitalize">${a.assetClass}${a.returnRate ? ` • ${a.returnRate}% p.a.` : ''}</p></div>
-          <span class="font-mono-code font-bold text-xs text-atelier-sage">${formatMoney(a.valuation)}</span>`;
+        d.innerHTML = `<div><p class="font-semibold text-xs text-sage-ink">${a.name}</p><p class="text-[10px] text-sage-muted capitalize">${a.assetClass}${a.returnRate ? ` • ${a.returnRate}% p.a.` : ''}</p></div>
+          <span class="tabular font-bold text-xs text-sage-emerald">${formatMoney(a.valuation)}</span>`;
         assetsEl.appendChild(d);
       });
     }
 
-    // --- VIEW B: MONTHLY PULSE (BEHAVIORAL) ---
+    // --- VIEW B: MONTHLY PULSE ---
     function renderPulseView() {
       const year = currentPeriodKey.split('-')[0];
       const agg = calculateAnnualAggregation(year);
       const period = getActivePeriod(currentPeriodKey);
       const t = calculatePeriodTotals(period);
 
-      // Prior month MoM
       const [y, m] = currentPeriodKey.split('-').map(Number);
       const prevDate = new Date(y, m - 2, 1);
       const prevKey = `${prevDate.getFullYear()}-${String(prevDate.getMonth() + 1).padStart(2, '0')}`;
-      const prevPeriod = appStore.periods.monthly?.[prevKey];
-      const prevTotals = prevPeriod ? calculatePeriodTotals(prevPeriod) : null;
+      const prevTotals = appStore.periods.monthly?.[prevKey] ? calculatePeriodTotals(appStore.periods.monthly[prevKey]) : null;
 
       document.getElementById("pulseOutflow").textContent = formatMoney(t.totalOutflow);
       const avgDiffPct = agg.avgOutflow > 0 ? (((t.totalOutflow - agg.avgOutflow) / agg.avgOutflow) * 100).toFixed(1) : 0;
       const diffEl = document.getElementById("pulseOutflowDelta");
-      diffEl.textContent = agg.avgOutflow > 0 ? `${avgDiffPct > 0 ? '+' : ''}${avgDiffPct}% vs ${year} avg (${formatMoney(agg.avgOutflow)})` : "Baseline building...";
-      diffEl.className = `text-[11px] font-mono-code font-semibold ${avgDiffPct > 5 ? 'text-atelier-copper' : 'text-atelier-sage'}`;
+      diffEl.textContent = agg.avgOutflow > 0 ? `${avgDiffPct > 0 ? '+' : ''}${avgDiffPct}% vs avg (${formatMoney(agg.avgOutflow)})` : "Building baseline";
+      diffEl.className = `text-[11px] tabular font-semibold ${avgDiffPct > 5 ? 'text-sage-terra' : 'text-sage-emerald'}`;
 
       if (prevTotals && prevTotals.totalOutflow > 0) {
         const mom = (((t.totalOutflow - prevTotals.totalOutflow) / prevTotals.totalOutflow) * 100).toFixed(1);
@@ -1282,36 +1157,38 @@
       document.getElementById("pulseDebtRatio").textContent = `${debtRatio}%`;
       document.getElementById("pulseSurplus").textContent = formatMoney(t.surplus);
       const savRate = t.totalInflow > 0 ? ((t.totalSavings / t.totalInflow) * 100).toFixed(1) : 0;
-      document.getElementById("pulseSavingsRateTag").textContent = `${savRate}% invested this month`;
+      document.getElementById("pulseSavingsRateTag").textContent = `${savRate}% invested`;
 
-      // Anomaly Detection (>20% above YTD avg)
+      // Lifestyle Anomaly Watch (only variable categories, only when >=2 months have data for that sub-category)
       const anomEl = document.getElementById("pulseAnomaliesContainer");
       anomEl.innerHTML = "";
       const anomalies = [];
       Object.entries(t.subCatTotals).forEach(([sub, val]) => {
-        const avg = agg.avgSubCats[sub] || 0;
-        if (avg > 0 && val > avg * 1.2) {
-          anomalies.push({ sub, val, avg, pct: (((val - avg) / avg) * 100).toFixed(0) });
+        if (!VARIABLE_ANOMALY_SUBS.has(sub)) return;
+        const count = agg.subCatCounts[sub] || 0;
+        const avg = agg.activeAvgSubCats[sub] || 0;
+        if (count >= 2 && avg > 0 && val > avg * 1.2) {
+          anomalies.push({ sub, val, avg, pct: Math.round(((val - avg) / avg) * 100) });
         }
       });
 
       if (anomalies.length === 0) {
-        anomEl.innerHTML = `<div class="p-4 atelier-subtle text-xs text-atelier-sage font-medium flex items-center gap-2">
-          <i class="fa-solid fa-circle-check"></i> No spending anomalies detected for ${currentPeriodKey}. All sub-categories are within 20% of your ${year} baseline.
+        anomEl.innerHTML = `<div class="p-3.5 sage-subtle text-xs text-sage-emerald font-medium flex items-center gap-2">
+          <i class="fa-solid fa-circle-check"></i> No lifestyle anomalies for ${currentPeriodKey}. All variable categories are within 20% of your active baseline.
         </div>`;
       } else {
-        anomalies.forEach(a => {
-          anomEl.innerHTML += `<div class="p-3.5 rounded-xl bg-atelier-amberLight/60 border border-atelier-amber/30 flex items-center justify-between text-xs">
+        anomalies.sort((a, b) => b.pct - a.pct).forEach(a => {
+          anomEl.innerHTML += `<div class="p-3 rounded-xl bg-sage-amberLight/70 border border-sage-amber/30 flex items-center justify-between text-xs">
             <div>
-              <p class="font-bold text-atelier-ink">${SUB_LABEL_LOOKUP[a.sub] || a.sub}</p>
-              <p class="text-[11px] text-atelier-muted font-mono-code">Avg ${formatMoney(a.avg)} → This month ${formatMoney(a.val)}</p>
+              <p class="font-semibold text-sage-ink">${SUB_LABEL_LOOKUP[a.sub] || a.sub}</p>
+              <p class="text-[11px] text-sage-muted tabular">Avg ${formatMoney(a.avg)} → This month ${formatMoney(a.val)}</p>
             </div>
-            <span class="font-mono-code font-bold text-atelier-copper px-2 py-0.5 bg-white rounded-lg border border-atelier-amber/30">+${a.pct}%</span>
+            <span class="tabular font-bold text-sage-terra px-2 py-0.5 bg-white rounded-md border border-sage-amber/30">+${a.pct}%</span>
           </div>`;
         });
       }
 
-      // Tactical Surplus Allocator (Debt Avalanche)
+      // Debt Avalanche Allocator
       const allocEl = document.getElementById("pulseAllocatorContent");
       const loans = (period.categories.find(c => c.id === 'loans')?.items || []).filter(l => l.interestRate > 0).sort((a, b) => b.interestRate - a.interestRate);
       if (t.surplus > 0 && loans.length > 0) {
@@ -1319,38 +1196,61 @@
         const prepayAmt = Math.round(t.surplus * 0.7);
         const bufferAmt = t.surplus - prepayAmt;
         allocEl.innerHTML = `
-          <p>You have <strong class="text-white font-mono-code">${formatMoney(t.surplus)}</strong> unallocated in <strong>${currentPeriodKey}</strong>.</p>
-          <div class="p-3 rounded-xl bg-white/10 space-y-1.5">
-            <div class="flex justify-between"><span>→ Prepay <strong>${top.name}</strong> (${top.interestRate}% APR)</span><strong class="font-mono-code text-amber-300">${formatMoney(prepayAmt)}</strong></div>
-            <div class="flex justify-between"><span>→ Keep as Liquid Buffer (30%)</span><strong class="font-mono-code text-emerald-300">${formatMoney(bufferAmt)}</strong></div>
+          <p class="text-sage-ink">Unallocated surplus in <strong>${currentPeriodKey}</strong>: <strong class="tabular text-sage-emerald">${formatMoney(t.surplus)}</strong></p>
+          <div class="sage-subtle p-3 space-y-2">
+            <div class="flex justify-between gap-2"><span>Prepay <strong>${top.name}</strong> (${top.interestRate}% APR)</span><strong class="tabular text-sage-amber">${formatMoney(prepayAmt)}</strong></div>
+            <div class="flex justify-between gap-2"><span>Keep as Liquid Buffer (30%)</span><strong class="tabular text-sage-emerald">${formatMoney(bufferAmt)}</strong></div>
           </div>
-          <p class="text-[11px] text-white/60">Targeting your highest-APR debt first saves the maximum compounding interest.</p>`;
+          <p class="text-[11px] text-sage-muted">Directing 70% to your highest-APR loan minimizes total compounding interest.</p>`;
       } else {
-        allocEl.innerHTML = `<p>Log your income and loans in <strong>Monthly Log</strong> for ${currentPeriodKey} to generate a custom Debt Avalanche allocation plan.</p>`;
+        allocEl.innerHTML = `<p>Add income and loan APRs in <strong>Monthly Log</strong> for ${currentPeriodKey} to generate a prepayment split.</p>`;
       }
 
-      // Variance-to-Average Bars
+      // Compact Grouped Maslow Variance Breakdown (hides ₹0 rows)
       const varEl = document.getElementById("pulseVarianceBars");
       varEl.innerHTML = "";
-      const allSubs = new Set([...Object.keys(t.subCatTotals), ...Object.keys(agg.avgSubCats)]);
-      if (allSubs.size === 0) {
-        varEl.innerHTML = `<p class="text-xs text-atelier-muted">No sub-category data yet for ${currentPeriodKey}.</p>`;
-      } else {
-        allSubs.forEach(sub => {
-          const val = t.subCatTotals[sub] || 0;
-          const avg = agg.avgSubCats[sub] || 0;
+      [
+        { key: 'loans', title: "Mortgages & Loans", color: "bg-sage-terra" },
+        { key: 'savings', title: "Savings & Investments", color: "bg-sage-emerald" },
+        { key: 'home', title: "Home & Living", color: "bg-sage-ink" },
+        { key: 'entertainment', title: "Entertainment & Wants", color: "bg-sage-amber" }
+      ].forEach(tier => {
+        const activeSubs = (SUB_CATEGORY_MAP[tier.key] || []).filter(s => (t.subCatTotals[s.id] || 0) > 0);
+        if (!activeSubs.length) return;
+        const rowsHtml = activeSubs.map(s => {
+          const val = t.subCatTotals[s.id] || 0;
+          const avg = agg.activeAvgSubCats[s.id] || 0;
           const maxVal = Math.max(val, avg, 1);
-          varEl.innerHTML += `<div class="atelier-subtle p-3.5 space-y-2 text-xs">
-            <div class="flex justify-between font-semibold">
-              <span class="text-atelier-ink">${SUB_LABEL_LOOKUP[sub] || sub}</span>
-              <span class="font-mono-code">${formatMoney(val)} <span class="text-atelier-muted font-normal">/ avg ${formatMoney(avg)}</span></span>
+          const diffPct = avg > 0 ? Math.round(((val - avg) / avg) * 100) : 0;
+          const badge = (avg > 0 && Math.abs(diffPct) >= 5 && agg.subCatCounts[s.id] >= 2)
+            ? `<span class="text-[10px] font-semibold tabular ${diffPct > 0 ? 'text-sage-terra' : 'text-sage-emerald'}">${diffPct > 0 ? '+' : ''}${diffPct}%</span>`
+            : '';
+          return `<div class="space-y-1 py-1.5 border-b border-sage-border/50 last:border-0">
+            <div class="flex items-center justify-between text-xs gap-2">
+              <span class="font-medium text-sage-ink truncate">${s.name}</span>
+              <div class="flex items-center gap-2 whitespace-nowrap tabular">
+                ${badge}
+                <span class="font-semibold text-sage-ink">${formatMoney(val)}</span>
+                <span class="text-[10px] text-sage-muted">/ ${formatMoney(avg)}</span>
+              </div>
             </div>
-            <div class="space-y-1">
-              <div class="w-full bg-atelier-surface rounded-full h-1.5"><div class="h-1.5 rounded-full bg-atelier-copper" style="width:${(val / maxVal) * 100}%"></div></div>
-              <div class="w-full bg-atelier-surface rounded-full h-1"><div class="h-1 rounded-full bg-atelier-muted/40" style="width:${(avg / maxVal) * 100}%"></div></div>
+            <div class="relative w-full bg-sage-bg rounded-full h-1.5 overflow-visible">
+              <div class="h-1.5 rounded-full ${tier.color}" style="width:${Math.min(100, (val / maxVal) * 100)}%"></div>
+              ${avg > 0 ? `<div class="absolute top-[-2px] w-0.5 h-2.5 bg-sage-ink/70" style="left:${Math.min(99, (avg / maxVal) * 100)}%" title="Baseline avg: ${formatMoney(avg)}"></div>` : ''}
             </div>
           </div>`;
-        });
+        }).join('');
+        varEl.innerHTML += `<div class="sage-subtle p-4 space-y-2">
+          <div class="pb-1.5 border-b border-sage-border flex items-center justify-between">
+            <span class="text-xs font-bold text-sage-ink">${tier.title}</span>
+            <span class="text-[10px] text-sage-muted">${activeSubs.length} active</span>
+          </div>
+          ${rowsHtml}
+        </div>`;
+      });
+
+      if (!varEl.children.length) {
+        varEl.innerHTML = `<p class="text-xs text-sage-muted">No categorized outflow logged for ${currentPeriodKey} yet.</p>`;
       }
     }
 
@@ -1364,17 +1264,15 @@
       document.getElementById("logSavingsDisplay").textContent = formatMoney(totals.totalSavings);
       const sur = document.getElementById("logSurplusDisplay");
       sur.textContent = formatMoney(totals.surplus);
-      sur.className = `text-2xl font-bold font-mono-code mt-1 ${totals.surplus < 0 ? 'text-atelier-rose' : 'text-atelier-sage'}`;
+      sur.className = `text-2xl font-bold tabular mt-1 ${totals.surplus < 0 ? 'text-sage-terra' : 'text-sage-emerald'}`;
 
       const container = document.getElementById("logCategoriesContainer");
       container.innerHTML = "";
       const cats = period.categories || [];
-      const totalItems = cats.reduce((a, c) => a + (c.items?.length || 0), 0);
-
-      if (totalItems === 0) {
-        container.innerHTML = `<div class="p-8 text-center text-xs text-atelier-muted bg-atelier-bg rounded-2xl border border-dashed border-atelier-border space-y-1.5">
-          <p class="font-bold text-atelier-ink">Clean slate for ${currentPeriodKey}</p>
-          <p>Click <strong>+ Add Outflow</strong> or <strong>Import HDFC / CSV</strong> to populate this month.</p>
+      if (cats.reduce((a, c) => a + (c.items?.length || 0), 0) === 0) {
+        container.innerHTML = `<div class="p-8 text-center text-xs text-sage-muted bg-sage-bg rounded-2xl border border-dashed border-sage-border">
+          <p class="font-semibold text-sage-ink">Clean slate for ${currentPeriodKey}</p>
+          <p class="mt-1">Click <strong>+ Add Outflow</strong> or <strong>Import HDFC / CSV</strong> to populate this month.</p>
         </div>`;
         return;
       }
@@ -1382,197 +1280,143 @@
       cats.forEach(cat => {
         const catTotal = (cat.items || []).reduce((a, it) => a + Number(it.amount || 0), 0);
         const card = document.createElement("div");
-        card.className = "atelier-subtle p-4 space-y-3";
+        card.className = "sage-subtle p-4 space-y-3";
         card.innerHTML = `
-          <div class="flex items-center justify-between pb-2 border-b border-atelier-border">
-            <h4 class="font-bold text-atelier-ink text-sm"><i class="fa-solid ${cat.icon} text-atelier-copper mr-2"></i>${cat.name}</h4>
-            <span class="font-bold font-mono-code text-atelier-ink text-sm">${formatMoney(catTotal)}</span>
+          <div class="flex items-center justify-between pb-2 border-b border-sage-border">
+            <h4 class="font-semibold text-sage-ink text-sm"><i class="fa-solid ${cat.icon} text-sage-amber mr-2"></i>${cat.name}</h4>
+            <span class="font-bold tabular text-sage-ink text-sm">${formatMoney(catTotal)}</span>
           </div>
           <div class="space-y-1.5">
-            ${(cat.items || []).map(it => {
-              const subTag = SUB_LABEL_LOOKUP[it.subCategory] || 'Unassigned';
-              return `<div onclick="openExpenseModal('${it.id}')" class="flex items-center justify-between p-2.5 rounded-xl bg-white hover:border-atelier-copper border border-atelier-border transition-all text-xs cursor-pointer">
-                <div>
-                  <span class="font-semibold text-atelier-ink">${it.name}</span>
-                  <span class="ml-2 text-[10px] bg-atelier-surface text-atelier-muted px-2 py-0.5 rounded font-medium">${subTag}</span>
-                  ${it.interestRate ? `<span class="ml-1 text-[10px] bg-atelier-roseLight text-atelier-rose px-1.5 py-0.5 rounded font-semibold">${it.interestRate}%</span>` : ''}
-                </div>
-                <span class="font-bold font-mono-code text-atelier-ink">${formatMoney(it.amount)} ›</span>
-              </div>`;
-            }).join('')}
+            ${(cat.items || []).map(it => `<div onclick="openExpenseModal('${it.id}')" class="flex items-center justify-between p-2.5 rounded-xl bg-sage-card hover:border-sage-amber border border-sage-border transition-all text-xs cursor-pointer">
+              <div>
+                <span class="font-semibold text-sage-ink">${it.name}</span>
+                <span class="ml-2 text-[10px] bg-sage-bg text-sage-muted px-2 py-0.5 rounded font-medium">${SUB_LABEL_LOOKUP[it.subCategory] || 'Unassigned'}</span>
+                ${it.interestRate ? `<span class="ml-1 text-[10px] bg-sage-terraLight text-sage-terra px-1.5 py-0.5 rounded font-semibold">${it.interestRate}%</span>` : ''}
+              </div>
+              <span class="font-semibold tabular text-sage-ink">${formatMoney(it.amount)} ›</span>
+            </div>`).join('')}
           </div>
-          <button onclick="openExpenseModal(null, '${cat.id}')" class="w-full py-2 border border-dashed border-atelier-border rounded-xl text-xs font-semibold text-atelier-muted hover:border-atelier-copper hover:text-atelier-copper transition-all">
-            + Add ${cat.name} Item
-          </button>`;
+          <button onclick="openExpenseModal(null, '${cat.id}')" class="w-full py-2 border border-dashed border-sage-border rounded-xl text-xs font-semibold text-sage-muted hover:border-sage-amber hover:text-sage-amber transition-all">+ Add ${cat.name} Item</button>`;
         container.appendChild(card);
       });
     }
 
     // --- HDFC / CSV / EXCEL PARSER ---
-    function openImportModal() {
-      document.getElementById("importTargetPeriodTag").textContent = currentPeriodKey;
-      document.getElementById("importModal").classList.remove("hidden");
-    }
+    function openImportModal() { document.getElementById("importTargetPeriodTag").textContent = currentPeriodKey; document.getElementById("importModal").classList.remove("hidden"); }
     function closeImportModal() { document.getElementById("importModal").classList.add("hidden"); }
-
     function handleExcelFileUpload(event) {
-      const file = event.target.files[0];
-      if (!file) return;
+      const file = event.target.files[0]; if (!file) return;
       const reader = new FileReader();
       reader.onload = function(e) {
         try {
-          const data = new Uint8Array(e.target.result);
-          const workbook = XLSX.read(data, { type: 'array' });
-          const sheet = workbook.Sheets[workbook.SheetNames[0]];
-          parseAndStageRawRows(XLSX.utils.sheet_to_json(sheet, { header: 1 }));
+          const wb = XLSX.read(new Uint8Array(e.target.result), { type: 'array' });
+          parseAndStageRawRows(XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1 }));
         } catch (err) { alert("Error parsing file: " + err.message); }
       };
       reader.readAsArrayBuffer(file);
     }
-
     function parseAndStageRawRows(rows) {
-      stagedParsedTransactions = [];
-      if (!rows || rows.length === 0) return;
-
+      stagedParsedTransactions = []; if (!rows?.length) return;
       let headerIdx = -1, narrCol = -1, debitCol = -1, creditCol = -1;
       for (let i = 0; i < Math.min(rows.length, 30); i++) {
         const s = (rows[i] || []).map(c => String(c).toLowerCase()).join(" ");
         if (s.includes("narration") || s.includes("withdrawal") || s.includes("deposit")) {
-          headerIdx = i;
-          const hr = rows[i].map(c => String(c).trim().toLowerCase());
+          headerIdx = i; const hr = rows[i].map(c => String(c).trim().toLowerCase());
           narrCol = hr.findIndex(c => c.includes("narration") || c.includes("particulars") || c.includes("description"));
           debitCol = hr.findIndex(c => c.includes("withdrawal") || c.includes("debit") || c.includes("outflow"));
           creditCol = hr.findIndex(c => c.includes("deposit") || c.includes("credit") || c.includes("inflow"));
           break;
         }
       }
-      if (narrCol === -1) narrCol = 1;
-      if (debitCol === -1) debitCol = 4;
-      if (creditCol === -1) creditCol = 5;
-
+      if (narrCol === -1) narrCol = 1; if (debitCol === -1) debitCol = 4; if (creditCol === -1) creditCol = 5;
       for (let i = (headerIdx >= 0 ? headerIdx + 1 : 0); i < rows.length; i++) {
-        const row = rows[i];
-        if (!row || row.length === 0) continue;
+        const row = rows[i]; if (!row?.length) continue;
         const rowText = row.map(c => String(c)).join(" ");
         if (rowText.includes("STATEMENT SUMMARY") || rowText.includes("End Of Statement") || rowText.includes("Generated On:")) break;
         const rawNarr = String(row[narrCol] || "").trim();
         if (!rawNarr || rawNarr.startsWith("*****")) continue;
-
         const debitAmt = parseFloat(String(row[debitCol] || "").replace(/,/g, ''));
         const creditAmt = parseFloat(String(row[creditCol] || "").replace(/,/g, ''));
         let isOutflow = true, amount = 0;
         if (!isNaN(debitAmt) && debitAmt > 0) { amount = debitAmt; isOutflow = true; }
         else if (!isNaN(creditAmt) && creditAmt > 0) { amount = creditAmt; isOutflow = false; }
         else continue;
-
-        const autoTag = predictCategoriesFromText(rawNarr);
-        stagedParsedTransactions.push({
-          id: "stg_" + Date.now() + "_" + i,
-          rawDescription: rawNarr,
-          name: cleanBankNarration(rawNarr),
-          amount,
-          type: isOutflow ? 'outflow' : 'inflow',
-          category: autoTag.category,
-          subCategory: autoTag.subCategory
-        });
+        const tag = predictCategoriesFromText(rawNarr);
+        stagedParsedTransactions.push({ id: "stg_" + Date.now() + "_" + i, rawDescription: rawNarr, name: cleanBankNarration(rawNarr), amount, type: isOutflow ? 'outflow' : 'inflow', category: tag.category, subCategory: tag.subCategory });
       }
       renderStagingTable();
     }
-
-    function cleanBankNarration(narr) {
-      let text = narr;
-      if (text.startsWith("UPI-")) { const p = text.split("-"); if (p.length > 1) text = p[1]; }
-      else if (text.startsWith("ACH D-")) text = text.replace("ACH D-", "").trim();
-      else if (text.startsWith("IMPS-")) { const p = text.split("-"); if (p.length > 2) text = p[2]; }
-      return text.substring(0, 35).trim();
+    function cleanBankNarration(n) {
+      let t = n;
+      if (t.startsWith("UPI-")) { const p = t.split("-"); if (p.length > 1) t = p[1]; }
+      else if (t.startsWith("ACH D-")) t = t.replace("ACH D-", "").trim();
+      else if (t.startsWith("IMPS-")) { const p = t.split("-"); if (p.length > 2) t = p[2]; }
+      return t.substring(0, 35).trim();
     }
-
     function predictCategoriesFromText(text) {
       const t = text.toLowerCase();
       if (t.includes("loan") || t.includes("emi") || t.includes("mortgage") || t.includes("housing")) return { category: "loans", subCategory: "home_loan" };
       if (t.includes("card") || t.includes("credit")) return { category: "loans", subCategory: "personal_loan" };
       if (t.includes("sip") || t.includes("mutual") || t.includes("fund") || t.includes("groww") || t.includes("zerodha")) return { category: "savings", subCategory: "equity_sip" };
-      if (t.includes("swiggy") || t.includes("zomato") || t.includes("restaurant") || t.includes("mc donalds") || t.includes("bakery")) return { category: "entertainment", subCategory: "dining" };
+      if (t.includes("swiggy") || t.includes("zomato") || t.includes("restaurant") || t.includes("bakery")) return { category: "entertainment", subCategory: "dining" };
       if (t.includes("movie") || t.includes("pvr") || t.includes("inox") || t.includes("bookmyshow") || t.includes("district")) return { category: "entertainment", subCategory: "movies" };
       if (t.includes("airtel") || t.includes("broadband") || t.includes("electricity")) return { category: "home", subCategory: "utilities" };
-      if (t.includes("pharmacy") || t.includes("hospital") || t.includes("apollo") || t.includes("medfirst")) return { category: "home", subCategory: "healthcare" };
-      if (t.includes("grocery") || t.includes("zepto") || t.includes("fruit") || t.includes("store")) return { category: "home", subCategory: "groceries" };
+      if (t.includes("pharmacy") || t.includes("hospital") || t.includes("apollo")) return { category: "home", subCategory: "healthcare" };
+      if (t.includes("grocery") || t.includes("zepto") || t.includes("store")) return { category: "home", subCategory: "groceries" };
       return { category: "entertainment", subCategory: "hobbies" };
     }
-
     function renderStagingTable() {
-      const body = document.getElementById("stagingTableBody");
-      body.innerHTML = "";
+      const body = document.getElementById("stagingTableBody"); body.innerHTML = "";
       document.getElementById("stagedCountTag").textContent = `${stagedParsedTransactions.length} Transactions Parsed`;
       document.getElementById("stagingTableArea").classList.remove("hidden");
-      document.getElementById("commitImportBtn").disabled = stagedParsedTransactions.length === 0;
-
+      document.getElementById("commitImportBtn").disabled = !stagedParsedTransactions.length;
       stagedParsedTransactions.forEach((item, i) => {
         const tr = document.createElement("tr");
         tr.innerHTML = `
-          <td class="p-2"><input type="text" value="${item.name}" onchange="stagedParsedTransactions[${i}].name=this.value" class="bg-atelier-bg border border-atelier-border rounded px-2 py-1 text-xs w-full"></td>
-          <td class="p-2"><input type="number" step="any" value="${item.amount}" onchange="stagedParsedTransactions[${i}].amount=Number(this.value)" class="bg-atelier-bg border border-atelier-border rounded px-2 py-1 text-xs font-mono-code w-24"></td>
-          <td class="p-2"><select onchange="stagedParsedTransactions[${i}].type=this.value;renderStagingTable()" class="bg-atelier-bg border border-atelier-border rounded px-2 py-1 text-[11px] font-semibold ${item.type === 'outflow' ? 'text-atelier-rose' : 'text-atelier-sage'}">
-            <option value="outflow" ${item.type === 'outflow' ? 'selected' : ''}>Outflow</option>
-            <option value="inflow" ${item.type === 'inflow' ? 'selected' : ''}>Inflow</option>
+          <td class="p-2"><input type="text" value="${item.name}" onchange="stagedParsedTransactions[${i}].name=this.value" class="bg-sage-bg border border-sage-border rounded px-2 py-1 text-xs w-full"></td>
+          <td class="p-2"><input type="number" step="any" value="${item.amount}" onchange="stagedParsedTransactions[${i}].amount=Number(this.value)" class="bg-sage-bg border border-sage-border rounded px-2 py-1 text-xs tabular w-24"></td>
+          <td class="p-2"><select onchange="stagedParsedTransactions[${i}].type=this.value;renderStagingTable()" class="bg-sage-bg border border-sage-border rounded px-2 py-1 text-[11px] font-semibold ${item.type === 'outflow' ? 'text-sage-terra' : 'text-sage-emerald'}">
+            <option value="outflow" ${item.type === 'outflow' ? 'selected' : ''}>Outflow</option><option value="inflow" ${item.type === 'inflow' ? 'selected' : ''}>Inflow</option>
           </select></td>
-          <td class="p-2"><select onchange="updateStagedRowCategory(${i},'category',this.value)" class="bg-atelier-bg border border-atelier-border rounded px-2 py-1 text-[11px]" ${item.type === 'inflow' ? 'disabled' : ''}>
-            <option value="loans" ${item.category === 'loans' ? 'selected' : ''}>Loans</option>
-            <option value="savings" ${item.category === 'savings' ? 'selected' : ''}>Savings</option>
-            <option value="home" ${item.category === 'home' ? 'selected' : ''}>Home & Living</option>
-            <option value="entertainment" ${item.category === 'entertainment' ? 'selected' : ''}>Wants</option>
+          <td class="p-2"><select onchange="updateStagedRowCategory(${i},'category',this.value)" class="bg-sage-bg border border-sage-border rounded px-2 py-1 text-[11px]" ${item.type === 'inflow' ? 'disabled' : ''}>
+            <option value="loans" ${item.category === 'loans' ? 'selected' : ''}>Loans</option><option value="savings" ${item.category === 'savings' ? 'selected' : ''}>Savings</option>
+            <option value="home" ${item.category === 'home' ? 'selected' : ''}>Home</option><option value="entertainment" ${item.category === 'entertainment' ? 'selected' : ''}>Wants</option>
           </select></td>
-          <td class="p-2"><select onchange="updateStagedRowCategory(${i},'subCategory',this.value)" class="bg-atelier-bg border border-atelier-border rounded px-2 py-1 text-[11px]" ${item.type === 'inflow' ? 'disabled' : ''}>
+          <td class="p-2"><select onchange="updateStagedRowCategory(${i},'subCategory',this.value)" class="bg-sage-bg border border-sage-border rounded px-2 py-1 text-[11px]" ${item.type === 'inflow' ? 'disabled' : ''}>
             ${(SUB_CATEGORY_MAP[item.category] || []).map(s => `<option value="${s.id}" ${item.subCategory === s.id ? 'selected' : ''}>${s.name}</option>`).join('')}
           </select></td>
-          <td class="p-2 text-center"><button onclick="stagedParsedTransactions.splice(${i},1);renderStagingTable()" class="text-atelier-muted hover:text-atelier-rose"><i class="fa-solid fa-trash"></i></button></td>`;
+          <td class="p-2 text-center"><button onclick="stagedParsedTransactions.splice(${i},1);renderStagingTable()" class="text-sage-muted hover:text-sage-terra"><i class="fa-solid fa-trash"></i></button></td>`;
         body.appendChild(tr);
       });
     }
-
-    function updateStagedRowCategory(i, f, v) {
-      stagedParsedTransactions[i][f] = v;
-      if (f === 'category') stagedParsedTransactions[i].subCategory = SUB_CATEGORY_MAP[v]?.[0]?.id || 'other';
-      renderStagingTable();
-    }
-
-    function autoCategorizeStagedRows() {
-      stagedParsedTransactions.forEach(it => {
-        const tag = predictCategoriesFromText(it.rawDescription || it.name);
-        it.category = tag.category; it.subCategory = tag.subCategory;
-      });
-      renderStagingTable();
-    }
-
+    function updateStagedRowCategory(i, f, v) { stagedParsedTransactions[i][f] = v; if (f === 'category') stagedParsedTransactions[i].subCategory = SUB_CATEGORY_MAP[v]?.[0]?.id || 'other'; renderStagingTable(); }
+    function autoCategorizeStagedRows() { stagedParsedTransactions.forEach(it => { const t = predictCategoriesFromText(it.rawDescription || it.name); it.category = t.category; it.subCategory = t.subCategory; }); renderStagingTable(); }
     function commitStagedTransactions() {
-      const period = getActivePeriod();
+      const p = getActivePeriod();
       stagedParsedTransactions.forEach(stg => {
-        if (stg.type === 'inflow') {
-          if (!period.otherInflows) period.otherInflows = [];
-          period.otherInflows.push({ name: stg.name, amount: stg.amount });
-        } else {
-          let c = period.categories.find(x => x.id === stg.category);
-          if (!c) { c = { id: stg.category, name: stg.category, items: [] }; period.categories.push(c); }
+        if (stg.type === 'inflow') { if (!p.otherInflows) p.otherInflows = []; p.otherInflows.push({ name: stg.name, amount: stg.amount }); }
+        else {
+          let c = p.categories.find(x => x.id === stg.category);
+          if (!c) { c = { id: stg.category, name: stg.category, items: [] }; p.categories.push(c); }
           c.items.push({ id: "it_" + Date.now() + "_" + Math.random().toString(36).substr(2, 4), name: stg.name, subCategory: stg.subCategory, amount: stg.amount, interestRate: 0 });
         }
       });
       closeImportModal(); saveStore();
-      alert(`Merged ${stagedParsedTransactions.length} transactions into ${currentPeriodKey}.`);
     }
 
     // --- MODALS ---
     function openExpenseModal(itemId, targetCatId = 'loans') {
-      const period = getActivePeriod();
+      const p = getActivePeriod();
       if (itemId) {
         document.getElementById("expenseModalTitle").textContent = "Edit Outflow Item";
         document.getElementById("deleteExpenseBtn").classList.remove("hidden");
-        let found = null, foundCat = null;
-        period.categories.forEach(c => (c.items || []).forEach(it => { if (it.id === itemId) { found = it; foundCat = c; } }));
+        let found = null, fc = null;
+        p.categories.forEach(c => (c.items || []).forEach(it => { if (it.id === itemId) { found = it; fc = c; } }));
         if (found) {
           document.getElementById("editItemId").value = found.id;
           document.getElementById("editItemName").value = found.name;
-          document.getElementById("editItemCategory").value = foundCat.id;
-          updateSubCategoryDropdown(foundCat.id, found.subCategory);
+          document.getElementById("editItemCategory").value = fc.id;
+          updateSubCategoryDropdown(fc.id, found.subCategory);
           document.getElementById("editItemAmount").value = found.amount;
           document.getElementById("editItemInterest").value = found.interestRate || "";
           document.getElementById("editItemLoanBalance").value = found.totalPrincipalOutstanding || "";
@@ -1590,117 +1434,46 @@
     function closeExpenseModal() { document.getElementById("expenseModal").classList.add("hidden"); }
     function onMainCategoryChange() { updateSubCategoryDropdown(document.getElementById("editItemCategory").value); }
     function updateSubCategoryDropdown(catId, sel = null) {
-      const s = document.getElementById("editItemSubCategory");
-      s.innerHTML = (SUB_CATEGORY_MAP[catId] || []).map(o => `<option value="${o.id}" ${sel === o.id ? 'selected' : ''}>${o.name}</option>`).join('');
+      document.getElementById("editItemSubCategory").innerHTML = (SUB_CATEGORY_MAP[catId] || []).map(o => `<option value="${o.id}" ${sel === o.id ? 'selected' : ''}>${o.name}</option>`).join('');
       document.getElementById("loanSpecificFields").classList.toggle("hidden", catId !== 'loans');
       document.getElementById("savingsSpecificFields").classList.toggle("hidden", catId !== 'savings');
     }
     function saveExpenseModal() {
-      const period = getActivePeriod();
-      const id = document.getElementById("editItemId").value;
-      const name = document.getElementById("editItemName").value.trim();
-      const catId = document.getElementById("editItemCategory").value;
+      const p = getActivePeriod(), id = document.getElementById("editItemId").value, name = document.getElementById("editItemName").value.trim(), catId = document.getElementById("editItemCategory").value;
       if (!name) return alert("Enter a description.");
-      if (id) period.categories.forEach(c => { c.items = (c.items || []).filter(i => i.id !== id); });
-      let c = period.categories.find(x => x.id === catId);
-      if (!c) { c = { id: catId, name: catId, items: [] }; period.categories.push(c); }
-      c.items.push({
-        id: id || "it_" + Date.now(), name,
-        subCategory: document.getElementById("editItemSubCategory").value,
-        amount: Number(document.getElementById("editItemAmount").value) || 0,
-        interestRate: catId === 'loans' ? (Number(document.getElementById("editItemInterest").value) || 0) : 0,
-        totalPrincipalOutstanding: catId === 'loans' ? (Number(document.getElementById("editItemLoanBalance").value) || 0) : 0,
-        totalPortfolioValue: catId === 'savings' ? (Number(document.getElementById("editItemPortfolioVal").value) || 0) : 0
-      });
+      if (id) p.categories.forEach(c => { c.items = (c.items || []).filter(i => i.id !== id); });
+      let c = p.categories.find(x => x.id === catId); if (!c) { c = { id: catId, name: catId, items: [] }; p.categories.push(c); }
+      c.items.push({ id: id || "it_" + Date.now(), name, subCategory: document.getElementById("editItemSubCategory").value, amount: Number(document.getElementById("editItemAmount").value) || 0, interestRate: catId === 'loans' ? (Number(document.getElementById("editItemInterest").value) || 0) : 0, totalPrincipalOutstanding: catId === 'loans' ? (Number(document.getElementById("editItemLoanBalance").value) || 0) : 0, totalPortfolioValue: catId === 'savings' ? (Number(document.getElementById("editItemPortfolioVal").value) || 0) : 0 });
       closeExpenseModal(); saveStore();
     }
-    function deleteActiveExpenseItem() {
-      if (!confirm("Delete this item?")) return;
-      const period = getActivePeriod();
-      const id = document.getElementById("editItemId").value;
-      period.categories.forEach(c => { c.items = (c.items || []).filter(i => i.id !== id); });
-      closeExpenseModal(); saveStore();
-    }
+    function deleteActiveExpenseItem() { if (!confirm("Delete this item?")) return; const p = getActivePeriod(), id = document.getElementById("editItemId").value; p.categories.forEach(c => { c.items = (c.items || []).filter(i => i.id !== id); }); closeExpenseModal(); saveStore(); }
 
-    function openInflowModal() {
-      const p = getActivePeriod();
-      document.getElementById("inflowModalPeriodSubtitle").textContent = `Period: ${currentPeriodKey}`;
-      document.getElementById("inputPrimaryIncome").value = p.primaryIncome || 0;
-      document.getElementById("otherInflowsContainer").innerHTML = "";
-      (p.otherInflows || []).forEach(it => addOtherInflowRow(it.name, it.amount));
-      document.getElementById("inflowModal").classList.remove("hidden");
-    }
+    function openInflowModal() { const p = getActivePeriod(); document.getElementById("inflowModalPeriodSubtitle").textContent = `Period: ${currentPeriodKey}`; document.getElementById("inputPrimaryIncome").value = p.primaryIncome || 0; document.getElementById("otherInflowsContainer").innerHTML = ""; (p.otherInflows || []).forEach(it => addOtherInflowRow(it.name, it.amount)); document.getElementById("inflowModal").classList.remove("hidden"); }
     function closeInflowModal() { document.getElementById("inflowModal").classList.add("hidden"); }
-    function addOtherInflowRow(name = "", amount = 0) {
-      const r = document.createElement("div");
-      r.className = "flex gap-2 other-inflow-row";
-      r.innerHTML = `<input type="text" placeholder="Source" value="${name}" class="w-1/2 bg-atelier-bg border border-atelier-border rounded-lg px-2.5 py-1.5 text-xs other-inflow-name">
-        <input type="number" placeholder="Amount" value="${amount}" step="any" class="w-1/2 bg-atelier-bg border border-atelier-border rounded-lg px-2.5 py-1.5 text-xs font-mono-code other-inflow-amount">
-        <button onclick="this.parentElement.remove()" class="text-atelier-muted hover:text-atelier-rose"><i class="fa-solid fa-trash-can"></i></button>`;
-      document.getElementById("otherInflowsContainer").appendChild(r);
-    }
-    function saveInflowModal() {
-      const p = getActivePeriod();
-      p.primaryIncome = Number(document.getElementById("inputPrimaryIncome").value) || 0;
-      p.otherInflows = [...document.querySelectorAll(".other-inflow-row")].map(r => ({
-        name: r.querySelector(".other-inflow-name").value.trim(),
-        amount: Number(r.querySelector(".other-inflow-amount").value) || 0
-      })).filter(x => x.name && x.amount > 0);
-      closeInflowModal(); saveStore();
-    }
+    function addOtherInflowRow(name = "", amount = 0) { const r = document.createElement("div"); r.className = "flex gap-2 other-inflow-row"; r.innerHTML = `<input type="text" placeholder="Source" value="${name}" class="w-1/2 bg-sage-bg border border-sage-border rounded-lg px-2.5 py-1.5 text-xs other-inflow-name"><input type="number" placeholder="Amount" value="${amount}" step="any" class="w-1/2 bg-sage-bg border border-sage-border rounded-lg px-2.5 py-1.5 text-xs tabular other-inflow-amount"><button onclick="this.parentElement.remove()" class="text-sage-muted hover:text-sage-terra"><i class="fa-solid fa-trash-can"></i></button>`; document.getElementById("otherInflowsContainer").appendChild(r); }
+    function saveInflowModal() { const p = getActivePeriod(); p.primaryIncome = Number(document.getElementById("inputPrimaryIncome").value) || 0; p.otherInflows = [...document.querySelectorAll(".other-inflow-row")].map(r => ({ name: r.querySelector(".other-inflow-name").value.trim(), amount: Number(r.querySelector(".other-inflow-amount").value) || 0 })).filter(x => x.name && x.amount > 0); closeInflowModal(); saveStore(); }
 
     function openAssetModal(id) {
       if (id) {
         const a = (appStore.assets || []).find(x => x.id === id);
-        if (a) {
-          document.getElementById("assetModalTitle").textContent = "Edit Asset";
-          document.getElementById("deleteAssetBtn").classList.remove("hidden");
-          document.getElementById("editAssetId").value = a.id;
-          document.getElementById("editAssetName").value = a.name;
-          document.getElementById("editAssetClass").value = a.assetClass || "equity";
-          document.getElementById("editAssetValuation").value = a.valuation;
-          document.getElementById("editAssetReturnRate").value = a.returnRate || "";
-        }
-      } else {
-        document.getElementById("assetModalTitle").textContent = "Add Asset";
-        document.getElementById("deleteAssetBtn").classList.add("hidden");
-        ["editAssetId","editAssetName","editAssetValuation","editAssetReturnRate"].forEach(k => document.getElementById(k).value = "");
-        document.getElementById("editAssetClass").value = "equity";
-      }
+        if (a) { document.getElementById("assetModalTitle").textContent = "Edit Asset"; document.getElementById("deleteAssetBtn").classList.remove("hidden"); document.getElementById("editAssetId").value = a.id; document.getElementById("editAssetName").value = a.name; document.getElementById("editAssetClass").value = a.assetClass || "equity"; document.getElementById("editAssetValuation").value = a.valuation; document.getElementById("editAssetReturnRate").value = a.returnRate || ""; }
+      } else { document.getElementById("assetModalTitle").textContent = "Add Asset"; document.getElementById("deleteAssetBtn").classList.add("hidden"); ["editAssetId","editAssetName","editAssetValuation","editAssetReturnRate"].forEach(k => document.getElementById(k).value = ""); document.getElementById("editAssetClass").value = "equity"; }
       document.getElementById("assetModal").classList.remove("hidden");
     }
     function closeAssetModal() { document.getElementById("assetModal").classList.add("hidden"); }
     function saveAssetModal() {
-      const id = document.getElementById("editAssetId").value;
-      const name = document.getElementById("editAssetName").value.trim();
-      if (!name) return alert("Enter asset name.");
-      const obj = {
-        id: id || "ast_" + Date.now(), name,
-        assetClass: document.getElementById("editAssetClass").value,
-        valuation: Number(document.getElementById("editAssetValuation").value) || 0,
-        returnRate: Number(document.getElementById("editAssetReturnRate").value) || 0
-      };
+      const id = document.getElementById("editAssetId").value, name = document.getElementById("editAssetName").value.trim(); if (!name) return alert("Enter asset name.");
+      const obj = { id: id || "ast_" + Date.now(), name, assetClass: document.getElementById("editAssetClass").value, valuation: Number(document.getElementById("editAssetValuation").value) || 0, returnRate: Number(document.getElementById("editAssetReturnRate").value) || 0 };
       if (!appStore.assets) appStore.assets = [];
-      if (id) { const idx = appStore.assets.findIndex(x => x.id === id); if (idx >= 0) appStore.assets[idx] = obj; }
-      else appStore.assets.push(obj);
+      if (id) { const idx = appStore.assets.findIndex(x => x.id === id); if (idx >= 0) appStore.assets[idx] = obj; } else appStore.assets.push(obj);
       closeAssetModal(); saveStore();
     }
-    function deleteActiveAssetItem() {
-      if (!confirm("Delete this asset?")) return;
-      appStore.assets = (appStore.assets || []).filter(x => x.id !== document.getElementById("editAssetId").value);
-      closeAssetModal(); saveStore();
-    }
+    function deleteActiveAssetItem() { if (!confirm("Delete this asset?")) return; appStore.assets = (appStore.assets || []).filter(x => x.id !== document.getElementById("editAssetId").value); closeAssetModal(); saveStore(); }
 
     function openProfileModal() { document.getElementById("profileModal").classList.remove("hidden"); }
     function closeProfileModal() { document.getElementById("profileModal").classList.add("hidden"); }
-    function exportDataBackup() {
-      const a = document.createElement("a");
-      a.href = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(appStore, null, 2));
-      a.download = `wealthpilot_backup_${new Date().toISOString().split('T')[0]}.json`;
-      document.body.appendChild(a); a.click(); a.remove();
-    }
+    function exportDataBackup() { const a = document.createElement("a"); a.href = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(appStore, null, 2)); a.download = `wealthpilot_backup_${new Date().toISOString().split('T')[0]}.json`; document.body.appendChild(a); a.click(); a.remove(); }
 
-    // --- ADVISOR QUESTIONNAIRE ---
     const QUESTIONS = [
       { key: "goalPriority", title: "Primary financial objective?", options: [{ label: "Minimize high-interest debt", value: "Minimize Loans" }, { label: "Maximize long-term investing", value: "Maximize Investments" }, { label: "Build 6-month emergency fund", value: "Emergency Fund" }] },
       { key: "riskAppetite", title: "Investment risk tolerance?", options: [{ label: "Conservative", value: "Conservative" }, { label: "Moderate (Index/Flexicap)", value: "Moderate (Index/Flexicap)" }, { label: "Aggressive", value: "Aggressive" }] },
@@ -1710,74 +1483,42 @@
     function openAdvisorModal() { currentQuestionIdx = 0; document.getElementById("totalStepCount").textContent = QUESTIONS.length; document.getElementById("advisorModal").classList.remove("hidden"); renderQuestionStep(); }
     function closeAdvisorModal() { document.getElementById("advisorModal").classList.add("hidden"); saveStore(); }
     function renderQuestionStep() {
-      const q = QUESTIONS[currentQuestionIdx];
-      document.getElementById("currentStepIdx").textContent = currentQuestionIdx + 1;
+      const q = QUESTIONS[currentQuestionIdx]; document.getElementById("currentStepIdx").textContent = currentQuestionIdx + 1;
       const saved = appStore.surveyAnswers?.[q.key] || "";
-      document.getElementById("questionContainer").innerHTML = `<div class="space-y-3"><h4 class="font-bold text-sm">${q.title}</h4>${q.options.map(o =>
-        `<label class="flex items-center gap-3 p-3 rounded-xl border border-atelier-border cursor-pointer ${saved === o.value ? 'bg-atelier-sageLight border-atelier-sage' : 'bg-atelier-bg'}">
-          <input type="radio" name="adv_q" value="${o.value}" ${saved === o.value ? 'checked' : ''} class="accent-atelier-copper">
-          <span class="text-xs font-semibold">${o.label}</span>
-        </label>`).join('')}</div>`;
+      document.getElementById("questionContainer").innerHTML = `<div class="space-y-3"><h4 class="font-semibold text-sm">${q.title}</h4>${q.options.map(o => `<label class="flex items-center gap-3 p-3 rounded-xl border border-sage-border cursor-pointer ${saved === o.value ? 'bg-sage-emeraldLight border-sage-emerald' : 'bg-sage-bg'}"><input type="radio" name="adv_q" value="${o.value}" ${saved === o.value ? 'checked' : ''} class="accent-sage-amber"><span class="text-xs font-semibold">${o.label}</span></label>`).join('')}</div>`;
       document.getElementById("prevBtn").style.visibility = currentQuestionIdx === 0 ? "hidden" : "visible";
       document.getElementById("nextBtn").textContent = currentQuestionIdx === QUESTIONS.length - 1 ? "Finish" : "Next";
     }
-    function nextQuestion() {
-      const sel = document.querySelector('input[name="adv_q"]:checked');
-      if (sel) appStore.surveyAnswers[QUESTIONS[currentQuestionIdx].key] = sel.value;
-      if (currentQuestionIdx < QUESTIONS.length - 1) { currentQuestionIdx++; renderQuestionStep(); } else closeAdvisorModal();
-    }
+    function nextQuestion() { const sel = document.querySelector('input[name="adv_q"]:checked'); if (sel) appStore.surveyAnswers[QUESTIONS[currentQuestionIdx].key] = sel.value; if (currentQuestionIdx < QUESTIONS.length - 1) { currentQuestionIdx++; renderQuestionStep(); } else closeAdvisorModal(); }
     function prevQuestion() { if (currentQuestionIdx > 0) { currentQuestionIdx--; renderQuestionStep(); } }
 
     // --- GROQ AI CHAT ---
-    function toggleGroqChatDrawer() {
-      const d = document.getElementById("groqChatDrawer");
-      const closed = d.classList.contains("translate-x-full");
-      d.classList.toggle("translate-x-full");
-      if (closed && !localStorage.getItem(GROQ_KEY_STORAGE)) setTimeout(openGroqKeyModal, 400);
-    }
+    function toggleGroqChatDrawer() { const d = document.getElementById("groqChatDrawer"); const c = d.classList.contains("translate-x-full"); d.classList.toggle("translate-x-full"); if (c && !localStorage.getItem(GROQ_KEY_STORAGE)) setTimeout(openGroqKeyModal, 400); }
     function openGroqKeyModal() { document.getElementById("groqApiKeyInput").value = localStorage.getItem(GROQ_KEY_STORAGE) || ""; document.getElementById("groqKeyModal").classList.remove("hidden"); }
     function closeGroqKeyModal() { document.getElementById("groqKeyModal").classList.add("hidden"); }
-    function saveGroqApiKey() {
-      const k = document.getElementById("groqApiKeyInput").value.trim();
-      if (!k) return alert("Enter a valid key.");
-      localStorage.setItem(GROQ_KEY_STORAGE, k); closeGroqKeyModal();
-    }
+    function saveGroqApiKey() { const k = document.getElementById("groqApiKeyInput").value.trim(); if (!k) return alert("Enter a valid key."); localStorage.setItem(GROQ_KEY_STORAGE, k); closeGroqKeyModal(); }
     function clearChatHistory() { chatConversationHistory = []; document.getElementById("chatMessagesContainer").innerHTML = ""; }
-    function sendQuickPrompt(txt) { document.getElementById("chatUserInput").value = txt; handleSendUserMessage(new Event('submit')); }
-
+    function sendQuickPrompt(t) { document.getElementById("chatUserInput").value = t; handleSendUserMessage(new Event('submit')); }
     async function handleSendUserMessage(e) {
       if (e) e.preventDefault();
-      const input = document.getElementById("chatUserInput");
-      const q = input.value.trim();
-      if (!q) return;
-      const apiKey = localStorage.getItem(GROQ_KEY_STORAGE);
-      if (!apiKey) return openGroqKeyModal();
-      input.value = "";
-      appendMsg("user", q);
-
+      const input = document.getElementById("chatUserInput"), q = input.value.trim(); if (!q) return;
+      const apiKey = localStorage.getItem(GROQ_KEY_STORAGE); if (!apiKey) return openGroqKeyModal();
+      input.value = ""; appendMsg("user", q);
       const t = calculatePeriodTotals(getActivePeriod());
       const loans = (getActivePeriod().categories.find(c => c.id === 'loans')?.items || []).map(i => `${i.name}: ${formatMoney(i.amount)}/mo @ ${i.interestRate}%`).join("; ");
       const sys = `You are WealthPilot, a concise fiduciary advisor. Period ${currentPeriodKey}: Inflow ${formatMoney(t.totalInflow)}, Outflow ${formatMoney(t.totalOutflow)}, Surplus ${formatMoney(t.surplus)}, Net Worth ${formatMoney(t.netWorth)}. Loans: ${loans || 'None'}.`;
-
       try {
-        const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
-          method: "POST",
-          headers: { "Authorization": `Bearer ${apiKey}`, "Content-Type": "application/json" },
-          body: JSON.stringify({ model: "openai/gpt-oss-120b", messages: [{ role: "system", content: sys }, ...chatConversationHistory, { role: "user", content: q }], temperature: 0.3 })
-        });
-        const data = await res.json();
-        const reply = data.choices?.[0]?.message?.content || "No response.";
+        const res = await fetch("https://api.groq.com/openai/v1/chat/completions", { method: "POST", headers: { "Authorization": `Bearer ${apiKey}`, "Content-Type": "application/json" }, body: JSON.stringify({ model: "openai/gpt-oss-120b", messages: [{ role: "system", content: sys }, ...chatConversationHistory, { role: "user", content: q }], temperature: 0.3 }) });
+        const data = await res.json(); const reply = data.choices?.[0]?.message?.content || "No response.";
         chatConversationHistory.push({ role: "user", content: q }, { role: "assistant", content: reply });
         appendMsg("assistant", reply);
       } catch (err) { appendMsg("assistant", "Error: " + err.message); }
     }
-
     function appendMsg(role, text) {
-      const c = document.getElementById("chatMessagesContainer");
-      const d = document.createElement("div");
+      const c = document.getElementById("chatMessagesContainer"), d = document.createElement("div");
       const safe = text.replace(/</g, '&lt;').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
       d.className = role === "user" ? "flex justify-end" : "flex justify-start";
-      d.innerHTML = `<div class="p-3 rounded-2xl text-xs max-w-[85%] leading-relaxed ${role === 'user' ? 'bg-atelier-ink text-white' : 'bg-atelier-bg text-atelier-ink border border-atelier-border'}">${safe}</div>`;
+      d.innerHTML = `<div class="p-3 rounded-2xl text-xs max-w-[85%] leading-relaxed ${role === 'user' ? 'bg-sage-ink text-white' : 'bg-sage-bg text-sage-ink border border-sage-border'}">${safe}</div>`;
       c.appendChild(d); c.scrollTop = c.scrollHeight;
     }
 
